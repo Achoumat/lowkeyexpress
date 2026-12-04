@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0d0202" id="meta-theme">
-  <title>LowkeyExpress — Import Tunis • Kinshasa</title>
+  <title>LowkeyExpress — L'Import de Luxe</title>
   
   <link rel="icon" type="image/jpeg" href="https://i.ibb.co/Z1FxFm6v/IMG-E4687.jpg">
   <link rel="apple-touch-icon" href="https://i.ibb.co/Z1FxFm6v/IMG-E4687.jpg">
@@ -52,11 +52,11 @@
     .ic-sm { width: 18px; height: 18px; }
 
     /* =========================================
-       2. SPLASH SCREEN (STYLE MOYA)
+       2. SPLASH SCREEN (BORDEAUX & OR)
        ========================================= */
     #splash-screen {
       position: fixed; inset: 0; z-index: 9999;
-      background: #1d2a22; /* Vert olive Moya */
+      background: #0d0202; /* Rouge bordeaux sombre */
       display: flex; flex-direction: column; justify-content: center; align-items: center;
       transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1), visibility 1s;
       cursor: pointer; overflow: hidden;
@@ -66,23 +66,23 @@
     .splash-content { text-align: center; flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; margin-top: 50px; }
     .splash-title {
       font-family: var(--font-serif); font-size: 48px; font-weight: 400; letter-spacing: 8px;
-      text-transform: uppercase; color: #f8f1f1; margin-bottom: 10px;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 10px;
     }
     .splash-subtitle {
       font-family: var(--font-ui); font-size: 10px; letter-spacing: 6px; text-transform: uppercase;
-      color: #a89595; margin-bottom: 50px;
+      color: var(--muted); margin-bottom: 50px;
     }
     
     .splash-info { margin-top: 30px; }
-    .splash-name { font-family: var(--font-ui); font-size: 12px; color: #6b7a70; letter-spacing: 1px; margin-bottom: 5px; }
-    .splash-welcome { font-family: var(--font-serif); font-size: 16px; color: #f8f1f1; font-style: italic; }
+    .splash-name { font-family: var(--font-ui); font-size: 12px; color: var(--muted); letter-spacing: 1px; margin-bottom: 5px; opacity: 0.6; }
+    .splash-welcome { font-family: var(--font-serif); font-size: 16px; color: #fff; font-style: italic; }
 
     .splash-bottom {
       width: 100%; padding: 0 40px 40px; display: flex; flex-direction: column; align-items: center;
     }
-    .splash-loading-text { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #a89595; margin-bottom: 15px; }
+    .splash-loading-text { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); margin-bottom: 15px; }
     .splash-bar { width: 100%; height: 2px; background: rgba(255,255,255,0.1); border-radius: 2px; overflow: hidden; }
-    .splash-bar-fill { width: 0%; height: 100%; background: #d4af37; animation: fillBar 3s ease-in-out forwards; }
+    .splash-bar-fill { width: 0%; height: 100%; background: var(--gold); animation: fillBar 3s ease-in-out forwards; }
     @keyframes fillBar { 0% { width: 0%; } 100% { width: 100%; } }
 
     /* =========================================
@@ -104,7 +104,7 @@
     .view { animation: viewIn .3s ease-out; }
     @keyframes viewIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* NAVIGATION BAS (5 ÉLÉMENTS) */
+    /* NAVIGATION BAS */
     .tabbar { position: absolute; bottom: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 10px 15px calc(10px + env(safe-area-inset-bottom)); background: rgba(13, 2, 2, 0.95); backdrop-filter: blur(15px); border-top: 1px solid var(--line); z-index: 20; }
     .tab { display: flex; flex-direction: column; align-items: center; gap: 4px; border: 0; background: none; color: var(--muted); font-size: 10px; font-weight: 500; transition: color 0.2s; width: 60px; position: relative; }
     .tab[aria-current="page"] { color: var(--gold-light); }
@@ -126,15 +126,19 @@
     .btn-gold { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 24px; border-radius: 999px; background: linear-gradient(135deg, #d4af37 0%, #f3e5ab 50%, #aa771c 100%); color: #0d0202; font-weight: 700; font-size: 14px; border: none; text-decoration: none; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3); margin-top: 20px; width: max-content; transition: transform 0.2s; }
     .btn-gold:active { transform: scale(0.95); }
 
-    /* RECHERCHE LINK */
-    .search-link-box { margin: 0 20px 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
-    .search-link-box h3 { font-family: var(--font-serif); font-size: 16px; margin-bottom: 8px; color: var(--gold-light); }
-    .search-link-box p { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
-    .finder-row { display: flex; gap: 8px; }
+    /* RECHERCHE LINK & OUTILS (Style DesignNest) */
+    .tools-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; padding: 0 20px 24px; }
+    .tool-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; text-decoration: none; }
+    .tool-card h3 { font-family: var(--font-serif); font-size: 16px; color: var(--gold-light); margin-bottom: 5px; }
+    .tool-card p { font-size: 11px; color: var(--muted); margin-bottom: 15px; line-height: 1.4; }
+    .tool-icon { width: 30px; height: 30px; border-radius: 50%; background: var(--surface-light); display: grid; place-items: center; color: var(--gold); }
+    
+    .search-link-box { grid-column: span 2; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+    .finder-row { display: flex; gap: 8px; margin-top: 10px; }
     .finder-row input { flex: 1; min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font-size: 14px; }
     .finder-row button { padding: 0 16px; border-radius: 10px; background: var(--gold); color: var(--bg); border: none; font-weight: 700; display: grid; place-items: center; }
 
-    /* CATEGORIES (ICONES OR - PLUS D'IMAGES CASSÉES) */
+    /* CATEGORIES */
     .categories-scroll { display: flex; gap: 15px; overflow-x: auto; padding: 0 20px 20px; scrollbar-width: none; }
     .categories-scroll::-webkit-scrollbar { display: none; }
     .category-circle { display: flex; flex-direction: column; align-items: center; gap: 8px; text-decoration: none; flex: none; }
@@ -248,7 +252,7 @@
 </head>
 <body>
 
-<!-- SPLASH SCREEN (STYLE MOYA) -->
+<!-- SPLASH SCREEN -->
 <div id="splash-screen" onclick="enterApp()">
   <div class="splash-content">
     <div class="splash-title">LOWKEY</div>
@@ -311,7 +315,7 @@
       
       <!-- HERO SECTION -->
       <div class="hero">
-        <img class="hero-img" src="https://images.unsplash.com/photo-1566737236500-c8ac43014a67?q=80&w=800&auto=format&fit=crop" alt="The Modest Edit">
+        <img class="hero-img" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=800&auto=format&fit=crop" alt="The Modest Edit">
         <div class="hero-overlay"></div>
         <div class="hero-top">
           <span class="hero-badge" data-i18n="new_collection">Nouvelle Collection</span>
@@ -325,7 +329,7 @@
         </div>
       </div>
 
-      <!-- CATEGORIES (ICONES OR) -->
+      <!-- CATEGORIES -->
       <div class="categories-scroll">
         <a href="#" class="category-circle" onclick="state.filter='all'; renderFilters(); renderProducts();">
           <div class="cat-icon-box"><svg class="ic" style="width:30px;height:30px;"><use href="#i-shopping-bag"/></svg></div>
@@ -345,15 +349,32 @@
         </a>
       </div>
 
-      <!-- BARRE DE RECHERCHE (Lien Zara) -->
-      <div class="search-link-box">
-        <h3 data-i18n="search_title">Un article vous plaît ?</h3>
-        <p data-i18n="search_desc">Collez le lien du produit (Zara, Bershka, etc.).</p>
-        <form class="finder-row" id="search-form" novalidate>
-          <input type="text" id="search-input" placeholder="https://www.zara.com/…">
-          <button type="submit" id="search-btn"><svg class="ic"><use href="#i-search"/></svg></button>
-        </form>
-        <div id="search-status" style="font-size:12px; margin-top:10px; color:var(--danger);" hidden></div>
+      <!-- RECHERCHE & OUTILS (Style DesignNest) -->
+      <div class="tools-grid">
+        <div class="tool-card">
+          <div>
+            <h3 data-i18n="tool1_title">Sur Mesure</h3>
+            <p data-i18n="tool1_desc">Trouvez la pièce parfaite pour votre style.</p>
+          </div>
+          <div class="tool-icon"><svg class="ic"><use href="#i-heart"/></svg></div>
+        </div>
+        <div class="tool-card">
+          <div>
+            <h3 data-i18n="tool2_title">Livraison Suivie</h3>
+            <p data-i18n="tool2_desc">Suivez votre colis de Tunis à Kin.</p>
+          </div>
+          <div class="tool-icon"><svg class="ic"><use href="#i-box"/></svg></div>
+        </div>
+        
+        <div class="search-link-box">
+          <h3 data-i18n="search_title" style="font-family:var(--font-serif); font-size:16px; color:var(--gold-light); margin-bottom:5px;">Un article vous plaît ?</h3>
+          <p data-i18n="search_desc" style="font-size:11px; color:var(--muted);">Collez le lien du produit (Zara, Bershka, etc.).</p>
+          <form class="finder-row" id="search-form" novalidate>
+            <input type="text" id="search-input" placeholder="https://www.zara.com/…">
+            <button type="submit" id="search-btn"><svg class="ic"><use href="#i-search"/></svg></button>
+          </form>
+          <div id="search-status" style="font-size:12px; margin-top:10px; color:var(--danger);" hidden></div>
+        </div>
       </div>
 
       <!-- GRILLE PRODUITS -->
@@ -556,7 +577,7 @@
 
   </main>
 
-  <!-- BARRE DE NAVIGATION (5 ÉLÉMENTS) -->
+  <!-- BARRE DE NAVIGATION -->
   <nav class="tabbar" aria-label="Navigation principale">
     <button class="tab" type="button" data-tab="shop" aria-current="page">
       <svg class="ic"><use href="#i-home"/></svg><span data-i18n="nav_home">Accueil</span>
@@ -701,6 +722,7 @@ const translations = {
   fr: {
     new_collection: "Nouvelle Collection", hero_title: "L'Élégance<br>Importée", hero_desc: "Découvrez les plus belles pièces de Tunisie, sélectionnées avec soin et livrées à Kinshasa.", discover: "Découvrir",
     cat_all: "Tout", cat_abayas: "Abayas", cat_dresses: "Robes", cat_bags: "Sacs", search_title: "Un article vous plaît ?", search_desc: "Collez le lien du produit (Zara, Bershka, etc.).",
+    tool1_title: "Sur Mesure", tool1_desc: "Trouvez la pièce parfaite pour votre style.", tool2_title: "Livraison Suivie", tool2_desc: "Suivez votre colis de Tunis à Kin.",
     collection: "La Collection", my_cart: "Votre Panier", cart_empty: "Votre panier est vide", cart_empty_desc: "Découvrez notre collection et ajoutez des articles.", see_collection: "Voir la collection",
     delivery: "Livraison", delivery_time: "3-5 jours ouvrés", free: "Gratuite", your_info: "Vos coordonnées", first_name: "Prénom", last_name: "Nom", phone: "Téléphone (WhatsApp)", email: "Adresse e-mail",
     delivery_kin: "Livraison à Kinshasa", address: "Adresse complète", commune: "Commune", subtotal: "Sous-total", shipping_fees: "Frais de livraison", total: "Total", pay_now: "À payer maintenant (100%)",
@@ -720,6 +742,7 @@ const translations = {
   en: {
     new_collection: "New Collection", hero_title: "Imported<br>Elegance", hero_desc: "Discover the most beautiful pieces from Tunisia, carefully selected and delivered to Kinshasa.", discover: "Discover",
     cat_all: "All", cat_abayas: "Abayas", cat_dresses: "Dresses", cat_bags: "Bags", search_title: "Like an item?", search_desc: "Paste the product link (Zara, Bershka, etc.).",
+    tool1_title: "Tailored", tool1_desc: "Find the perfect piece for your style.", tool2_title: "Tracked Delivery", tool2_desc: "Follow your package from Tunis to Kin.",
     collection: "The Collection", my_cart: "Your Cart", cart_empty: "Your cart is empty", cart_empty_desc: "Discover our collection and add items.", see_collection: "See collection",
     delivery: "Delivery", delivery_time: "3-5 business days", free: "Free", your_info: "Your details", first_name: "First name", last_name: "Last name", phone: "Phone (WhatsApp)", email: "Email address",
     delivery_kin: "Delivery to Kinshasa", address: "Full address", commune: "Commune", subtotal: "Subtotal", shipping_fees: "Shipping fees", total: "Total", pay_now: "Pay now (100%)",
@@ -1151,7 +1174,6 @@ function toast(message, opts = {}) {
   setTimeout(() => el.remove(), 3000); 
 }
 
-// START
 (function init() {
   updateBadge(); renderFilters(); renderProducts(); showView('shop');
   applyLanguage(currentLang);
