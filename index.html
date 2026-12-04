@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#0d0202" id="meta-theme">
   <title>LowkeyExpress — L'Import de Luxe</title>
   
@@ -38,9 +38,22 @@
       color-scheme: dark;
     }
 
+    [data-theme="light"] {
+      --bg: #fdfbf7;
+      --surface: #ffffff;
+      --surface-light: #f4eee8;
+      --ink: #17110f;
+      --muted: #675f5a;
+      --line: #e0dcd6;
+      --gold: #b8860b;
+      --gold-light: #8b6508;
+      --brand: #2b0006;
+      color-scheme: light;
+    }
+
     *, *::before, *::after { box-sizing: border-box; }
     [hidden] { display: none !important; }
-    html { -webkit-text-size-adjust: 100%; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
     body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-ui); font-size: 15px; line-height: 1.45; -webkit-tap-highlight-color: transparent; overflow: hidden; }
     button, input, select { font: inherit; color: inherit; }
     button { cursor: pointer; }
@@ -52,11 +65,11 @@
     .ic-sm { width: 18px; height: 18px; }
 
     /* =========================================
-       2. SPLASH SCREEN (BORDEAUX & OR)
+       2. SPLASH SCREEN
        ========================================= */
     #splash-screen {
       position: fixed; inset: 0; z-index: 9999;
-      background: #0d0202; /* Rouge bordeaux sombre */
+      background: var(--bg); 
       display: flex; flex-direction: column; justify-content: center; align-items: center;
       transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1), visibility 1s;
       cursor: pointer; overflow: hidden;
@@ -75,13 +88,11 @@
     
     .splash-info { margin-top: 30px; }
     .splash-name { font-family: var(--font-ui); font-size: 12px; color: var(--muted); letter-spacing: 1px; margin-bottom: 5px; opacity: 0.6; }
-    .splash-welcome { font-family: var(--font-serif); font-size: 16px; color: #fff; font-style: italic; }
+    .splash-welcome { font-family: var(--font-serif); font-size: 16px; color: var(--ink); font-style: italic; }
 
-    .splash-bottom {
-      width: 100%; padding: 0 40px 40px; display: flex; flex-direction: column; align-items: center;
-    }
+    .splash-bottom { width: 100%; padding: 0 40px 40px; display: flex; flex-direction: column; align-items: center; }
     .splash-loading-text { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); margin-bottom: 15px; }
-    .splash-bar { width: 100%; height: 2px; background: rgba(255,255,255,0.1); border-radius: 2px; overflow: hidden; }
+    .splash-bar { width: 100%; height: 2px; background: var(--line); border-radius: 2px; overflow: hidden; }
     .splash-bar-fill { width: 0%; height: 100%; background: var(--gold); animation: fillBar 3s ease-in-out forwards; }
     @keyframes fillBar { 0% { width: 0%; } 100% { width: 100%; } }
 
@@ -105,18 +116,19 @@
     @keyframes viewIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
     /* NAVIGATION BAS */
-    .tabbar { position: absolute; bottom: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 10px 15px calc(10px + env(safe-area-inset-bottom)); background: rgba(13, 2, 2, 0.95); backdrop-filter: blur(15px); border-top: 1px solid var(--line); z-index: 20; }
+    .tabbar { position: absolute; bottom: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 10px 15px calc(10px + env(safe-area-inset-bottom)); background: var(--surface); backdrop-filter: blur(15px); border-top: 1px solid var(--line); z-index: 20; }
     .tab { display: flex; flex-direction: column; align-items: center; gap: 4px; border: 0; background: none; color: var(--muted); font-size: 10px; font-weight: 500; transition: color 0.2s; width: 60px; position: relative; }
     .tab[aria-current="page"] { color: var(--gold-light); }
     .tab .ic { width: 24px; height: 24px; }
     
-    .tab-center { position: relative; top: -15px; width: 60px; height: 60px; border-radius: 50%; background: var(--surface); border: 1.5px solid var(--gold); display: flex; justify-content: center; align-items: center; box-shadow: 0 0 20px rgba(212, 175, 55, 0.2); color: var(--gold); flex: none; }
+    .tab-center { position: relative; top: -15px; width: 60px; height: 60px; border-radius: 50%; background: var(--bg); border: 1.5px solid var(--gold); display: flex; justify-content: center; align-items: center; box-shadow: 0 0 20px rgba(212, 175, 55, 0.2); color: var(--gold); flex: none; }
     .tab-center span { font-family: var(--font-serif); font-size: 22px; font-weight: 600; font-style: italic; }
 
     /* HERO SECTION */
-    .hero { position: relative; height: 400px; margin: 0 20px 20px; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 24px; }
+    .hero { position: relative; height: 400px; margin: 0 20px 20px; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 24px; transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .hero.zoom { transform: scale(1.05); }
     .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
-    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(13, 2, 2, 0.95) 0%, rgba(13, 2, 2, 0.4) 50%, transparent 100%); z-index: 2; }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to top, var(--bg) 0%, rgba(13, 2, 2, 0.4) 50%, transparent 100%); z-index: 2; }
     .hero-content { position: relative; z-index: 3; }
     .hero-top { position: absolute; top: 24px; left: 24px; z-index: 3; display: flex; flex-direction: column; gap: 5px; }
     .hero-badge { font-family: var(--font-ui); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-light); }
@@ -126,28 +138,24 @@
     .btn-gold { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 24px; border-radius: 999px; background: linear-gradient(135deg, #d4af37 0%, #f3e5ab 50%, #aa771c 100%); color: #0d0202; font-weight: 700; font-size: 14px; border: none; text-decoration: none; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3); margin-top: 20px; width: max-content; transition: transform 0.2s; }
     .btn-gold:active { transform: scale(0.95); }
 
-    /* RECHERCHE LINK & OUTILS (Style DesignNest) */
-    .tools-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; padding: 0 20px 24px; }
-    .tool-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; text-decoration: none; }
-    .tool-card h3 { font-family: var(--font-serif); font-size: 16px; color: var(--gold-light); margin-bottom: 5px; }
-    .tool-card p { font-size: 11px; color: var(--muted); margin-bottom: 15px; line-height: 1.4; }
-    .tool-icon { width: 30px; height: 30px; border-radius: 50%; background: var(--surface-light); display: grid; place-items: center; color: var(--gold); }
-    
-    .search-link-box { grid-column: span 2; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
-    .finder-row { display: flex; gap: 8px; margin-top: 10px; }
+    /* LOGOS DES BOUTIQUES */
+    .brands-row { display: flex; justify-content: space-between; padding: 10px 20px 20px; gap: 10px; }
+    .brand-item { display: flex; flex-direction: column; align-items: center; gap: 8px; flex: 1; }
+    .brand-logo { width: 60px; height: 60px; border-radius: 50%; border: 1.5px solid var(--gold); display: grid; place-items: center; background: var(--surface); color: var(--gold); }
+    .brand-logo svg { width: 35px; height: auto; fill: currentColor; }
+    .brand-name { font-size: 10px; font-weight: 600; color: var(--ink); text-align: center; }
+
+    /* RECHERCHE LINK */
+    .search-link-box { margin: 0 20px 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+    .search-link-box h3 { font-family: var(--font-serif); font-size: 16px; margin-bottom: 8px; color: var(--gold-light); }
+    .search-link-box p { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+    .finder-row { display: flex; gap: 8px; }
     .finder-row input { flex: 1; min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font-size: 14px; }
     .finder-row button { padding: 0 16px; border-radius: 10px; background: var(--gold); color: var(--bg); border: none; font-weight: 700; display: grid; place-items: center; }
 
-    /* CATEGORIES */
-    .categories-scroll { display: flex; gap: 15px; overflow-x: auto; padding: 0 20px 20px; scrollbar-width: none; }
-    .categories-scroll::-webkit-scrollbar { display: none; }
-    .category-circle { display: flex; flex-direction: column; align-items: center; gap: 8px; text-decoration: none; flex: none; }
-    .cat-icon-box { width: 65px; height: 65px; border-radius: 50%; border: 1px solid var(--gold); display: grid; place-items: center; background: var(--surface); color: var(--gold); }
-    .category-circle span { font-size: 11px; font-weight: 600; color: var(--ink); }
-
     /* GRILLE PRODUITS */
     .section-head { display: flex; justify-content: space-between; align-items: baseline; padding: 0 20px; margin-bottom: 15px; }
-    .section-head h2 { font-family: var(--font-serif); font-size: 22px; font-weight: 600; color: #fff; }
+    .section-head h2 { font-family: var(--font-serif); font-size: 22px; font-weight: 600; color: var(--ink); }
     
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 0 20px; }
     .tile { display: flex; flex-direction: column; padding: 0; border: 0; background: var(--surface); border-radius: 16px; overflow: hidden; border: 1px solid var(--line); text-align: left; width: 100%; }
@@ -163,11 +171,11 @@
     .tile-add { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #d4af37, #aa771c); color: #0d0202; border: none; display: grid; place-items: center; flex: none; }
 
     /* PANIER & CHECKOUT */
-    .page-title { font-family: var(--font-serif); font-weight: 600; font-size: 28px; padding: 10px 20px 20px; color: #fff; }
+    .page-title { font-family: var(--font-serif); font-weight: 600; font-size: 28px; padding: 10px 20px 20px; color: var(--ink); }
     .cart-item { display: grid; grid-template-columns: 80px 1fr auto; gap: 15px; margin: 0 20px 15px; padding: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; align-items: center; }
     .cart-item img { width: 80px; height: 100px; object-fit: cover; border-radius: 10px; }
     .ci-info { display: flex; flex-direction: column; gap: 4px; }
-    .ci-name { font-size: 14px; font-weight: 600; color: #fff; }
+    .ci-name { font-size: 14px; font-weight: 600; color: var(--ink); }
     .ci-meta { font-size: 11px; color: var(--muted); }
     .ci-stepper { display: flex; align-items: center; gap: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 20px; padding: 4px 10px; width: max-content; margin-top: 6px; }
     .ci-stepper button { background: none; border: none; color: var(--gold); font-weight: bold; font-size: 16px; padding: 0 5px; }
@@ -177,16 +185,16 @@
     .ci-price { font-family: var(--font-display); font-weight: 600; color: var(--gold-light); }
     
     .block { margin: 24px 20px 0; }
-    .block h2 { font-family: var(--font-serif); font-size: 18px; margin-bottom: 12px; color: #fff; }
+    .block h2 { font-family: var(--font-serif); font-size: 18px; margin-bottom: 12px; color: var(--ink); }
     .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
     .field label { font-size: 12px; color: var(--muted); }
-    .field input { width: 100%; min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: #fff; font-size: 15px; }
+    .field input { width: 100%; min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 15px; }
     .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .deliver-box { display: flex; align-items: center; justify-content: space-between; padding: 15px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); margin-bottom: 15px; font-size: 13px; }
     .deliver-box span { color: var(--gold); font-weight: 600; }
     .summary-box { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin-top: 24px; }
     .sum-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 14px; color: var(--muted); }
-    .sum-total { display: flex; justify-content: space-between; margin-top: 15px; padding-top: 15px; border-top: 1px dashed var(--line); font-size: 18px; font-weight: 600; color: #fff; }
+    .sum-total { display: flex; justify-content: space-between; margin-top: 15px; padding-top: 15px; border-top: 1px dashed var(--line); font-size: 18px; font-weight: 600; color: var(--ink); }
     .sum-total span:last-child { color: var(--gold); font-family: var(--font-display); }
     
     .checks { display: flex; flex-direction: column; gap: 12px; margin: 20px; }
@@ -197,13 +205,13 @@
     /* SUIVI, PROFIL, MODALES */
     .empty { text-align: center; padding: 60px 20px; }
     .empty .ic { width: 50px; height: 50px; color: var(--muted); margin-bottom: 15px; }
-    .empty h2 { font-family: var(--font-serif); font-size: 22px; color: #fff; margin-bottom: 8px; }
+    .empty h2 { font-family: var(--font-serif); font-size: 22px; color: var(--ink); margin-bottom: 8px; }
     .empty p { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
     
     .modal { position: absolute; inset: 0; z-index: 50; display: flex; align-items: flex-end; justify-content: center; background: rgba(0, 0, 0, .8); backdrop-filter: blur(5px); }
     .modal-card { width: 100%; max-height: 90%; overflow-y: auto; padding: 30px 24px calc(24px + env(safe-area-inset-bottom)); border-radius: 30px 30px 0 0; background: var(--bg); border-top: 1px solid var(--gold); animation: rise .3s cubic-bezier(.2, .8, .2, 1); }
     @keyframes rise { from { transform: translateY(50px); opacity: 0; } to { transform: none; opacity: 1; } }
-    .modal-card h2 { font-family: var(--font-serif); font-size: 24px; color: #fff; margin-bottom: 10px; text-align: center; }
+    .modal-card h2 { font-family: var(--font-serif); font-size: 24px; color: var(--ink); margin-bottom: 10px; text-align: center; }
     .modal-card p { color: var(--muted); font-size: 14px; text-align: center; margin-bottom: 20px; }
     .pay-opts { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
     .pay-opt { display: flex; align-items: center; gap: 12px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); cursor: pointer; font-size: 15px; }
@@ -215,21 +223,21 @@
     .step::before { content: ''; position: absolute; left: 8px; top: 5px; bottom: -5px; width: 2px; background: var(--line); }
     .step:last-child::before { display: none; }
     .step-dot { position: absolute; left: 0; top: 0; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--line); background: var(--bg); display: grid; place-items: center; }
-    .step.done { color: #fff; }
+    .step.done { color: var(--ink); }
     .step.done::before { background: var(--ok); }
     .step.done .step-dot { background: var(--ok); border-color: var(--ok); color: #fff; }
-    .step.active { color: #fff; font-weight: 600; }
+    .step.active { color: var(--ink); font-weight: 600; }
     .step.active .step-dot { border-color: var(--gold); background: var(--gold); box-shadow: 0 0 10px rgba(212, 175, 55, 0.5); }
 
     .avatar { width: 80px; height: 80px; border-radius: 50%; background: var(--surface); border: 1.5px solid var(--gold); display: grid; place-items: center; font-family: var(--font-serif); font-size: 28px; color: var(--gold); margin: 10px auto 15px; }
-    .member-card { margin: 0 20px 24px; padding: 24px; background: linear-gradient(135deg, #2d0b0b, #0d0202); border-radius: 20px; border: 1px solid rgba(212,175,55,0.3); position: relative; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+    .member-card { margin: 0 20px 24px; padding: 24px; background: linear-gradient(135deg, var(--surface-light), var(--bg)); border-radius: 20px; border: 1px solid rgba(212,175,55,0.3); position: relative; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
     .mc-brand { font-size: 10px; letter-spacing: 2px; color: var(--gold); text-transform: uppercase; margin-bottom: 5px; }
-    .mc-title { font-family: var(--font-serif); font-size: 26px; color: #fff; line-height: 1.1; margin-bottom: 20px; }
-    .mc-name { font-size: 14px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; color: #fff; }
+    .mc-title { font-family: var(--font-serif); font-size: 26px; color: var(--ink); line-height: 1.1; margin-bottom: 20px; }
+    .mc-name { font-size: 14px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; color: var(--ink); }
     .mc-status { font-size: 11px; color: var(--gold); display: flex; align-items: center; gap: 6px; margin-top: 4px; text-transform: uppercase; }
     
     .list { margin: 0 20px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
-    .row { display: flex; align-items: center; justify-content: space-between; padding: 16px; border-bottom: 1px solid var(--line); background: none; width: 100%; border-left: 0; border-right: 0; border-top: 0; text-align: left; color: #fff; font-weight: 500; font-size: 14px; }
+    .row { display: flex; align-items: center; justify-content: space-between; padding: 16px; border-bottom: 1px solid var(--line); background: none; width: 100%; border-left: 0; border-right: 0; border-top: 0; text-align: left; color: var(--ink); font-weight: 500; font-size: 14px; }
     .row:last-child { border-bottom: 0; }
     .row-main { display: flex; align-items: center; gap: 12px; }
     
@@ -246,11 +254,10 @@
     .toast { background: var(--gold); color: var(--bg); padding: 12px 20px; border-radius: 12px; font-weight: 600; text-align: center; animation: rise .3s; box-shadow: 0 5px 15px rgba(0,0,0,0.5); }
     .toast.error { background: var(--danger); color: #fff; }
 
-    /* TEXTE À PROPOS (Style grisé) */
     .about-text { font-size: 13.5px; color: var(--muted); line-height: 1.8; text-align: justify; margin-bottom: 15px; }
   </style>
 </head>
-<body>
+<body data-theme="dark">
 
 <!-- SPLASH SCREEN -->
 <div id="splash-screen" onclick="enterApp()">
@@ -314,7 +321,7 @@
     <section class="view" id="view-shop" data-view="shop">
       
       <!-- HERO SECTION -->
-      <div class="hero">
+      <div class="hero" id="hero-section">
         <img class="hero-img" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=800&auto=format&fit=crop" alt="The Modest Edit">
         <div class="hero-overlay"></div>
         <div class="hero-top">
@@ -323,58 +330,49 @@
         </div>
         <div class="hero-content">
           <p class="hero-desc" data-i18n="hero_desc">Découvrez les plus belles pièces de Tunisie, sélectionnées avec soin et livrées à Kinshasa.</p>
-          <button class="btn-gold" onclick="document.getElementById('catalog-title').scrollIntoView({behavior:'smooth'})" data-i18n="discover">
+          <button class="btn-gold" onclick="scrollToCollection()" data-i18n="discover">
             Découvrir <svg class="ic ic-sm"><use href="#i-chevron"/></svg>
           </button>
         </div>
       </div>
 
-      <!-- CATEGORIES -->
-      <div class="categories-scroll">
-        <a href="#" class="category-circle" onclick="state.filter='all'; renderFilters(); renderProducts();">
-          <div class="cat-icon-box"><svg class="ic" style="width:30px;height:30px;"><use href="#i-shopping-bag"/></svg></div>
-          <span data-i18n="cat_all">Tout</span>
+      <!-- LOGOS DES BOUTIQUES (Zara, Bershka, etc.) -->
+      <div class="brands-row">
+        <a href="#" class="brand-item" onclick="state.filter='Zara'; renderFilters(); renderProducts();">
+          <div class="brand-logo">
+            <svg viewBox="0 0 100 30"><text x="50" y="24" font-family="serif" font-size="28" font-weight="bold" text-anchor="middle">ZARA</text></svg>
+          </div>
+          <span class="brand-name">Zara</span>
         </a>
-        <a href="#" class="category-circle" onclick="state.filter='Abayas'; renderFilters(); renderProducts();">
-          <div class="cat-icon-box"><svg class="ic" style="width:30px;height:30px;"><use href="#i-hijab"/></svg></div>
-          <span data-i18n="cat_abayas">Abayas</span>
+        <a href="#" class="brand-item" onclick="state.filter='Bershka'; renderFilters(); renderProducts();">
+          <div class="brand-logo">
+            <svg viewBox="0 0 100 30"><text x="50" y="22" font-family="sans-serif" font-size="18" font-weight="900" text-anchor="middle">Bershka</text></svg>
+          </div>
+          <span class="brand-name">Bershka</span>
         </a>
-        <a href="#" class="category-circle" onclick="state.filter='Robes'; renderFilters(); renderProducts();">
-          <div class="cat-icon-box"><svg class="ic" style="width:30px;height:30px;"><use href="#i-dress"/></svg></div>
-          <span data-i18n="cat_dresses">Robes</span>
+        <a href="#" class="brand-item" onclick="state.filter='Stradivarius'; renderFilters(); renderProducts();">
+          <div class="brand-logo">
+            <svg viewBox="0 0 100 30"><text x="50" y="22" font-family="serif" font-size="14" font-weight="bold" text-anchor="middle">STRADIVARIUS</text></svg>
+          </div>
+          <span class="brand-name">Stradi.</span>
         </a>
-        <a href="#" class="category-circle" onclick="state.filter='Sacs'; renderFilters(); renderProducts();">
-          <div class="cat-icon-box"><svg class="ic" style="width:30px;height:30px;"><use href="#i-bag"/></svg></div>
-          <span data-i18n="cat_bags">Sacs</span>
+        <a href="#" class="brand-item" onclick="state.filter='Pull&Bear'; renderFilters(); renderProducts();">
+          <div class="brand-logo">
+            <svg viewBox="0 0 100 30"><text x="50" y="22" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="middle">Pull&Bear</text></svg>
+          </div>
+          <span class="brand-name">Pull&Bear</span>
         </a>
       </div>
 
-      <!-- RECHERCHE & OUTILS (Style DesignNest) -->
-      <div class="tools-grid">
-        <div class="tool-card">
-          <div>
-            <h3 data-i18n="tool1_title">Sur Mesure</h3>
-            <p data-i18n="tool1_desc">Trouvez la pièce parfaite pour votre style.</p>
-          </div>
-          <div class="tool-icon"><svg class="ic"><use href="#i-heart"/></svg></div>
-        </div>
-        <div class="tool-card">
-          <div>
-            <h3 data-i18n="tool2_title">Livraison Suivie</h3>
-            <p data-i18n="tool2_desc">Suivez votre colis de Tunis à Kin.</p>
-          </div>
-          <div class="tool-icon"><svg class="ic"><use href="#i-box"/></svg></div>
-        </div>
-        
-        <div class="search-link-box">
-          <h3 data-i18n="search_title" style="font-family:var(--font-serif); font-size:16px; color:var(--gold-light); margin-bottom:5px;">Un article vous plaît ?</h3>
-          <p data-i18n="search_desc" style="font-size:11px; color:var(--muted);">Collez le lien du produit (Zara, Bershka, etc.).</p>
-          <form class="finder-row" id="search-form" novalidate>
-            <input type="text" id="search-input" placeholder="https://www.zara.com/…">
-            <button type="submit" id="search-btn"><svg class="ic"><use href="#i-search"/></svg></button>
-          </form>
-          <div id="search-status" style="font-size:12px; margin-top:10px; color:var(--danger);" hidden></div>
-        </div>
+      <!-- BARRE DE RECHERCHE (Lien Zara) -->
+      <div class="search-link-box">
+        <h3 data-i18n="search_title">Un article vous plaît ?</h3>
+        <p data-i18n="search_desc">Collez le lien du produit (Zara, Bershka, etc.).</p>
+        <form class="finder-row" id="search-form" novalidate>
+          <input type="text" id="search-input" placeholder="https://www.zara.com/…">
+          <button type="submit" id="search-btn"><svg class="ic"><use href="#i-search"/></svg></button>
+        </form>
+        <div id="search-status" style="font-size:12px; margin-top:10px; color:var(--danger);" hidden></div>
       </div>
 
       <!-- GRILLE PRODUITS -->
@@ -403,7 +401,7 @@
           <div style="display:flex; align-items:center; gap:10px;">
             <svg class="ic text-gold"><use href="#i-box"/></svg>
             <div>
-              <div style="font-weight:600; color:#fff;" data-i18n="delivery">Livraison</div>
+              <div style="font-weight:600; color:var(--ink);" data-i18n="delivery">Livraison</div>
               <div style="font-size:11px; color:var(--muted);" data-i18n="delivery_time">3-5 jours ouvrés</div>
             </div>
           </div>
@@ -472,7 +470,7 @@
     <!-- ================= PROFIL ================= -->
     <section class="view" id="view-profile" data-view="profile" hidden>
       
-      <div class="avatar" id="avatar">LE</div>
+      <div class="avatar" id="avatar">LK</div>
       <h1 class="page-title text-center" style="padding-bottom:0;" data-i18n="my_account">Mon Compte</h1>
       
       <div class="member-card">
@@ -541,7 +539,7 @@
       </div>
       
       <div style="padding: 0 20px 30px;">
-        <h2 style="font-family:var(--font-serif); color:#fff; font-size:22px; margin-bottom:15px;">LowkeyExpress</h2>
+        <h2 style="font-family:var(--font-serif); color:var(--ink); font-size:22px; margin-bottom:15px;">LowkeyExpress</h2>
         
         <p class="about-text">
           <b data-i18n="about_p1_title">Notre Mission :</b><br>
@@ -582,12 +580,12 @@
     <button class="tab" type="button" data-tab="shop" aria-current="page">
       <svg class="ic"><use href="#i-home"/></svg><span data-i18n="nav_home">Accueil</span>
     </button>
-    <button class="tab" type="button" data-tab="shop" onclick="document.getElementById('catalog-title').scrollIntoView({behavior:'smooth'})">
+    <button class="tab" type="button" data-tab="shop" onclick="scrollToCollection()">
       <svg class="ic"><use href="#i-search"/></svg><span data-i18n="nav_collection">Collection</span>
     </button>
     
     <button class="tab-center" type="button" data-tab="shop" aria-label="Accueil">
-      <span>LE</span>
+      <span>LK</span>
     </button>
 
     <button class="tab" type="button" data-tab="cart">
@@ -612,15 +610,15 @@
       </div>
       <div style="padding:24px; background:var(--bg); border-radius:24px 24px 0 0; margin-top:-24px; position:relative;">
         <p id="sheet-brand" style="font-size:12px; color:var(--gold); text-transform:uppercase; letter-spacing:1px;"></p>
-        <h2 id="sheet-title" style="font-family:var(--font-serif); font-size:28px; color:#fff; margin:5px 0;"></h2>
+        <h2 id="sheet-title" style="font-family:var(--font-serif); font-size:28px; color:var(--ink); margin:5px 0;"></h2>
         <p id="sheet-ref" style="font-size:12px; color:var(--muted); margin-bottom:20px;"></p>
         
         <div id="color-group">
-          <p style="font-size:13px; font-weight:600; margin-bottom:10px; color:#fff;">Couleur <span id="color-value" style="color:var(--muted); font-weight:400;"></span></p>
+          <p style="font-size:13px; font-weight:600; margin-bottom:10px; color:var(--ink);">Couleur <span id="color-value" style="color:var(--muted); font-weight:400;"></span></p>
           <div id="sheet-colors" style="display:flex; gap:10px; margin-bottom:20px;"></div>
         </div>
         
-        <p style="font-size:13px; font-weight:600; margin-bottom:10px; color:#fff;">Taille / Option <span id="size-value" style="color:var(--muted); font-weight:400;"></span></p>
+        <p style="font-size:13px; font-weight:600; margin-bottom:10px; color:var(--ink);">Taille / Option <span id="size-value" style="color:var(--muted); font-weight:400;"></span></p>
         <div id="sheet-sizes" style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px;"></div>
         
         <div style="display:flex; justify-content:space-between; align-items:center; margin-top:30px;">
@@ -687,12 +685,12 @@ const CONFIG = {
   WHATSAPP: '' 
 };
 
-// Catalogue d'exemple
+// Catalogue avec les vraies images demandées
 const catalog = [
   { ref: "AB-001", brand: "Modest", title: "Abaya Élégante", priceTND: 320.00, type: "Abayas", img: "https://images.unsplash.com/photo-1544257468-5871b8756f2c?q=80&w=600&auto=format&fit=crop", sizes: ["S","M","L"], colors: [{name:"Bordeaux", hex:"#4a0b0b"}] },
   { ref: "RB-002", brand: "Modest", title: "Robe Modeste", priceTND: 280.00, type: "Robes", img: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?q=80&w=600&auto=format&fit=crop", sizes: ["S","M","L"], colors: [{name:"Beige", hex:"#d4c3b3"}] },
-  { ref: "AB-003", brand: "Prestige", title: "Abaya Prestige", priceTND: 350.00, type: "Abayas", img: "https://images.unsplash.com/photo-1583391733958-6d4dcc2e4b3e?q=80&w=600&auto=format&fit=crop", sizes: ["M","L","XL"], colors: [{name:"Noir", hex:"#111"}] },
-  { ref: "SC-004", brand: "Luxe", title: "Sac Luxe Bordeaux", priceTND: 420.00, type: "Sacs", img: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?q=80&w=600&auto=format&fit=crop", sizes: ["Unique"], colors: [{name:"Bordeaux", hex:"#4a0b0b"}] }
+  { ref: "SC-004", brand: "Bershka", title: "Sac Luxe Bordeaux", priceTND: 420.00, type: "Sacs", img: "https://images.unsplash.com/photo-1584916201218-f4242ceb4809?q=80&w=600&auto=format&fit=crop", sizes: ["Unique"], colors: [{name:"Bordeaux", hex:"#4a0b0b"}] },
+  { ref: "PR-005", brand: "Zara", title: "Parfum Gold", priceTND: 150.00, type: "Parfums", img: "https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=600&auto=format&fit=crop", sizes: ["50ml", "100ml"], colors: [] }
 ].map(p => ({ ...p, currency: 'TND' }));
 
 const STEPS = ["Commande validée", "Paiement reçu", "Achat en cours", "Expédition", "Arrivée à Kin", "En livraison", "Livré !"];
@@ -721,8 +719,7 @@ function waLink(text) { return CONFIG.WHATSAPP ? `https://wa.me/${CONFIG.WHATSAP
 const translations = {
   fr: {
     new_collection: "Nouvelle Collection", hero_title: "L'Élégance<br>Importée", hero_desc: "Découvrez les plus belles pièces de Tunisie, sélectionnées avec soin et livrées à Kinshasa.", discover: "Découvrir",
-    cat_all: "Tout", cat_abayas: "Abayas", cat_dresses: "Robes", cat_bags: "Sacs", search_title: "Un article vous plaît ?", search_desc: "Collez le lien du produit (Zara, Bershka, etc.).",
-    tool1_title: "Sur Mesure", tool1_desc: "Trouvez la pièce parfaite pour votre style.", tool2_title: "Livraison Suivie", tool2_desc: "Suivez votre colis de Tunis à Kin.",
+    cat_all: "Tout", search_title: "Un article vous plaît ?", search_desc: "Collez le lien du produit (Zara, Bershka, etc.).",
     collection: "La Collection", my_cart: "Votre Panier", cart_empty: "Votre panier est vide", cart_empty_desc: "Découvrez notre collection et ajoutez des articles.", see_collection: "Voir la collection",
     delivery: "Livraison", delivery_time: "3-5 jours ouvrés", free: "Gratuite", your_info: "Vos coordonnées", first_name: "Prénom", last_name: "Nom", phone: "Téléphone (WhatsApp)", email: "Adresse e-mail",
     delivery_kin: "Livraison à Kinshasa", address: "Adresse complète", commune: "Commune", subtotal: "Sous-total", shipping_fees: "Frais de livraison", total: "Total", pay_now: "À payer maintenant (100%)",
@@ -741,8 +738,7 @@ const translations = {
   },
   en: {
     new_collection: "New Collection", hero_title: "Imported<br>Elegance", hero_desc: "Discover the most beautiful pieces from Tunisia, carefully selected and delivered to Kinshasa.", discover: "Discover",
-    cat_all: "All", cat_abayas: "Abayas", cat_dresses: "Dresses", cat_bags: "Bags", search_title: "Like an item?", search_desc: "Paste the product link (Zara, Bershka, etc.).",
-    tool1_title: "Tailored", tool1_desc: "Find the perfect piece for your style.", tool2_title: "Tracked Delivery", tool2_desc: "Follow your package from Tunis to Kin.",
+    cat_all: "All", search_title: "Like an item?", search_desc: "Paste the product link (Zara, Bershka, etc.).",
     collection: "The Collection", my_cart: "Your Cart", cart_empty: "Your cart is empty", cart_empty_desc: "Discover our collection and add items.", see_collection: "See collection",
     delivery: "Delivery", delivery_time: "3-5 business days", free: "Free", your_info: "Your details", first_name: "First name", last_name: "Last name", phone: "Phone (WhatsApp)", email: "Email address",
     delivery_kin: "Delivery to Kinshasa", address: "Full address", commune: "Commune", subtotal: "Subtotal", shipping_fees: "Shipping fees", total: "Total", pay_now: "Pay now (100%)",
@@ -781,7 +777,7 @@ function applyLanguage(lang) {
   const btnTrack = $('ok-track');
   if(btnTrack) btnTrack.innerHTML = translations[lang].track_order + ' <svg class="ic ic-sm"><use href="#i-chevron"/></svg>';
   
-  const btnDiscover = document.querySelector('.btn-gold[onclick*="scrollIntoView"]');
+  const btnDiscover = document.querySelector('.btn-gold[onclick*="scrollToCollection"]');
   if(btnDiscover) btnDiscover.innerHTML = translations[lang].discover + ' <svg class="ic ic-sm"><use href="#i-chevron"/></svg>';
 
   renderProducts();
@@ -830,7 +826,7 @@ function updateAuthUI() {
   } else {
     $('mc-name').textContent = "INVITÉ";
     $('mc-status-text').textContent = "Visiteur";
-    $('avatar').textContent = "LE";
+    $('avatar').textContent = "LK";
     $('admin-access').hidden = true;
   }
 }
@@ -899,7 +895,16 @@ function enterApp() {
     checkSession();
   }
 }
-setTimeout(enterApp, 4000); 
+setTimeout(enterApp, 3500); 
+
+function scrollToCollection() {
+  const hero = document.getElementById('hero-section');
+  if (hero) {
+    hero.classList.add('zoom');
+    setTimeout(() => hero.classList.remove('zoom'), 500);
+  }
+  document.getElementById('catalog-title').scrollIntoView({behavior:'smooth'});
+}
 
 function loadCart() {
   const raw = store.get('lk_cart_lux', []);
@@ -951,7 +956,7 @@ function renderFilters() {
 }
 
 function renderProducts() {
-  const list = catalog.filter(p => state.filter === 'all' || p.type === state.filter);
+  const list = catalog.filter(p => state.filter === 'all' || p.type === state.filter || p.brand === state.filter);
   $('product-grid').innerHTML = list.map(p => `
     <button type="button" class="tile" data-ref="${esc(p.ref)}">
       <div class="tile-media">
@@ -997,7 +1002,7 @@ function openSheet(p) {
   $('color-value').textContent = state.color.name;
   
   state.size = p.sizes[0]; 
-  $('sheet-sizes').innerHTML = p.sizes.map((s, i) => `<button style="padding:8px 16px; border-radius:8px; border:1px solid ${i===0?'var(--gold)':'var(--line)'}; background:${i===0?'rgba(212,175,55,0.1)':'transparent'}; color:${i===0?'var(--gold)':'#fff'}; font-weight:600; font-size:13px;" onclick="document.querySelectorAll('#sheet-sizes button').forEach(b=>{b.style.border='1px solid var(--line)'; b.style.color='#fff'; b.style.background='transparent'}); this.style.border='1px solid var(--gold)'; this.style.color='var(--gold)'; this.style.background='rgba(212,175,55,0.1)'; state.size='${s}'; document.getElementById('size-value').textContent=state.size;">${s}</button>`).join('');
+  $('sheet-sizes').innerHTML = p.sizes.map((s, i) => `<button style="padding:8px 16px; border-radius:8px; border:1px solid ${i===0?'var(--gold)':'var(--line)'}; background:${i===0?'rgba(212,175,55,0.1)':'transparent'}; color:${i===0?'var(--gold)':'var(--ink)'}; font-weight:600; font-size:13px;" onclick="document.querySelectorAll('#sheet-sizes button').forEach(b=>{b.style.border='1px solid var(--line)'; b.style.color='var(--ink)'; b.style.background='transparent'}); this.style.border='1px solid var(--gold)'; this.style.color='var(--gold)'; this.style.background='rgba(212,175,55,0.1)'; state.size='${s}'; document.getElementById('size-value').textContent=state.size;">${s}</button>`).join('');
   $('size-value').textContent = state.size;
 
   refreshSheetPrice(); 
@@ -1136,7 +1141,7 @@ async function renderTracking() {
     const recent = orders.slice(0, 5); 
     const order = recent[0]; 
     
-    $('order-card').innerHTML = `<strong style="font-family:var(--font-serif); font-size:18px; color:#fff;">${esc(order.numero_commande)}</strong><p style="font-size:12px; color:var(--muted); margin-top:5px;">Commandé le ${esc(order.date_commande)} · ${tnd(order.montant_total)}</p>`;
+    $('order-card').innerHTML = `<strong style="font-family:var(--font-serif); font-size:18px; color:var(--ink);">${esc(order.numero_commande)}</strong><p style="font-size:12px; color:var(--muted); margin-top:5px;">Commandé le ${esc(order.date_commande)} · ${tnd(order.montant_total)}</p>`;
     
     const step = Math.min(Math.max(Number(order.statut_etape) || 1, 1), STEPS.length);
     $('client-timeline').innerHTML = STEPS.map((label, i) => { 
@@ -1159,7 +1164,7 @@ async function renderAdmin() {
     
     $('admin-clients-list').innerHTML = profiles.map(p => `
       <div style="margin:0 20px 10px; padding:16px; background:var(--surface); border-radius:12px; border:1px solid var(--line);">
-        <strong style="color:#fff;">${esc(p.full_name || 'Sans nom')}</strong><br>
+        <strong style="color:var(--ink);">${esc(p.full_name || 'Sans nom')}</strong><br>
         <span style="font-size:12px; color:var(--muted);">${esc(p.email)}</span>
       </div>
     `).join('');
