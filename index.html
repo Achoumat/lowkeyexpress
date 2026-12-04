@@ -6,10 +6,10 @@
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#120f0d" id="meta-theme">
   <title>LowkeyExpress — L'Import de Luxe</title>
-  
+
   <link rel="icon" type="image/jpeg" href="https://i.ibb.co/Z1FxFm6v/IMG-E4687.jpg">
   <link rel="apple-touch-icon" href="https://i.ibb.co/Z1FxFm6v/IMG-E4687.jpg">
-  
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -26,7 +26,7 @@
       --surface-3: #312924;
       --ink: #f5f0ea;
       --muted: #9e9389;
-      --line: rgba(213, 191, 163, 0.12);
+      --line: rgba(213, 191, 163, 0.14);
       --sand: #d5bfa3;
       --sand-ink: #16120f;
       --sand-soft: rgba(213, 191, 163, 0.14);
@@ -44,7 +44,7 @@
       --surface-3: #e3d9ce;
       --ink: #1a1512;
       --muted: #786d63;
-      --line: rgba(26, 21, 18, 0.09);
+      --line: rgba(26, 21, 18, 0.1);
       --sand: #241d18;
       --sand-ink: #f6f2ed;
       --sand-soft: rgba(36, 29, 24, 0.08);
@@ -63,6 +63,7 @@
       line-height: 1.45;
       -webkit-tap-highlight-color: transparent;
       overflow: hidden;
+      perspective: 1200px;
     }
     button, input, select { font: inherit; color: inherit; }
     button { cursor: pointer; }
@@ -74,7 +75,57 @@
     .ic-sm { width: 16px; height: 16px; }
 
     /* =========================================
-       2. SPLASH SCREEN ÉDITORIAL (STYLE ÉCRAN 1)
+       ARRIÈRE-PLAN 3D VISIBLE
+       ========================================= */
+    .bg-3d-stage {
+      position: fixed;
+      inset: -12%;
+      z-index: 0;
+      pointer-events: none;
+      transform-style: preserve-3d;
+      transform: rotateX(var(--rx, 14deg)) rotateY(var(--ry, -10deg)) translateZ(-60px);
+      transition: transform 0.35s ease-out;
+      overflow: hidden;
+    }
+    .bg-3d-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(213, 191, 163, 0.065) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(213, 191, 163, 0.065) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: radial-gradient(circle at 50% 50%, rgba(0,0,0,0.9) 25%, transparent 80%);
+    }
+    .bg-3d-layer {
+      position: absolute;
+      border-radius: 36px;
+      border: 1px solid rgba(213, 191, 163, 0.14);
+      background: linear-gradient(145deg, rgba(213, 191, 163, 0.08), rgba(28, 23, 20, 0.18));
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(4px);
+    }
+    .bg-3d-layer.l1 {
+      width: 340px; height: 520px;
+      top: 8%; left: 10%;
+      transform: translateZ(40px) rotate(-12deg);
+    }
+    .bg-3d-layer.l2 {
+      width: 320px; height: 480px;
+      bottom: 6%; right: 10%;
+      transform: translateZ(85px) rotate(14deg);
+    }
+    .bg-3d-orb {
+      position: absolute;
+      width: 440px; height: 440px;
+      border-radius: 50%;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%) translateZ(-20px);
+      background: radial-gradient(circle, rgba(213, 191, 163, 0.16) 0%, rgba(166, 124, 82, 0.06) 45%, transparent 72%);
+      filter: blur(18px);
+    }
+
+    /* =========================================
+       2. SPLASH SCREEN (SACS SHOPPING EN RELIEF)
        ========================================= */
     #splash-screen {
       position: fixed; inset: 0; z-index: 9999;
@@ -85,26 +136,36 @@
     }
     #splash-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
 
+    .splash-bg-wrap {
+      position: absolute; inset: 0; overflow: hidden;
+      transform: scale(1.06);
+    }
     .splash-bg {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; opacity: 0.42; filter: contrast(1.05);
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0.52;
+      filter: contrast(1.08) saturate(0.95);
+      transform: translateZ(0);
     }
     .splash-grad {
       position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(18,15,13,0.55) 0%, rgba(18,15,13,0.25) 45%, #120f0d 92%);
+      background: linear-gradient(180deg, rgba(18,15,13,0.68) 0%, rgba(18,15,13,0.28) 46%, #120f0d 92%);
+      box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.65);
     }
     .splash-top {
       position: relative; z-index: 2; padding: 48px 28px 0;
       display: flex; align-items: center; gap: 10px;
     }
     .splash-mark {
-      width: 34px; height: 34px; border-radius: 10px;
-      border: 1px solid rgba(213,191,163,0.4);
+      width: 36px; height: 36px; border-radius: 11px;
+      border: 1px solid rgba(213,191,163,0.45);
+      background: rgba(18, 15, 13, 0.55);
+      backdrop-filter: blur(8px);
       display: grid; place-items: center; color: #d5bfa3;
       font-family: var(--font-serif); font-size: 16px; font-weight: 600;
     }
     .splash-brand { font-size: 13px; font-weight: 600; letter-spacing: 0.5px; color: #f5f0ea; }
-    .splash-brand span { display: block; font-size: 9px; letter-spacing: 2px; color: #9e9389; text-transform: uppercase; }
+    .splash-brand span { display: block; font-size: 9px; letter-spacing: 2px; color: #c8bdb2; text-transform: uppercase; }
 
     .splash-bottom {
       position: relative; z-index: 2; padding: 0 28px 44px;
@@ -112,41 +173,48 @@
     .splash-headline {
       font-family: var(--font-ui); font-size: 28px; font-weight: 600;
       line-height: 1.2; color: #f5f0ea; letter-spacing: -0.5px; margin-bottom: 10px;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.6);
     }
     .splash-sub {
-      font-size: 13px; color: #b5aaa0; margin-bottom: 24px; max-width: 290px;
+      font-size: 13px; color: #d2c7bc; margin-bottom: 24px; max-width: 300px;
     }
     .splash-cta {
       width: 100%; height: 54px; border-radius: 999px; border: none;
       background: #d5bfa3; color: #16120f;
       display: flex; align-items: center; justify-content: space-between;
       padding: 0 8px 0 22px; font-weight: 600; font-size: 14px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
     }
     .splash-cta-circle {
       width: 38px; height: 38px; border-radius: 50%;
       background: #16120f; color: #f5f0ea;
       display: grid; place-items: center;
     }
-    .splash-bar { width: 100%; height: 2px; background: rgba(255,255,255,0.12); border-radius: 2px; overflow: hidden; margin-top: 18px; }
+    .splash-bar { width: 100%; height: 2px; background: rgba(255,255,255,0.14); border-radius: 2px; overflow: hidden; margin-top: 18px; }
     .splash-bar-fill { width: 0%; height: 100%; background: #d5bfa3; animation: fillBar 3.2s ease-in-out forwards; }
     @keyframes fillBar { 0% { width: 0%; } 100% { width: 100%; } }
 
     /* =========================================
-       3. COQUE MOBILE & EN-TÊTE (STYLE ÉCRAN 2)
+       3. COQUE MOBILE & EN-TÊTE
        ========================================= */
     .shell {
       position: relative; display: flex; flex-direction: column;
       height: 100vh; height: 100dvh; max-width: 430px; margin: 0 auto;
-      background: var(--bg); overflow: hidden; opacity: 0; transition: opacity 0.6s; z-index: 10;
+      background: rgba(18, 15, 13, 0.94);
+      backdrop-filter: blur(18px);
+      overflow: hidden; opacity: 0; transition: opacity 0.6s; z-index: 10;
+    }
+    [data-theme="light"] .shell {
+      background: rgba(246, 242, 237, 0.95);
     }
     .shell.ready { opacity: 1; }
     @media (min-width: 600px) {
-      body { padding: 24px 0; background: #090807; }
+      body { padding: 24px 0; background: #0b0908; }
       .shell {
         height: min(880px, calc(100dvh - 48px));
         border-radius: 38px;
-        border: 1px solid var(--line);
-        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+        border: 1px solid rgba(213, 191, 163, 0.24);
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.04);
       }
     }
 
@@ -184,7 +252,7 @@
     @keyframes viewIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
     /* =========================================
-       4. NAVIGATION BASSE MINIMALISTE (PILULE)
+       4. NAVIGATION BASSE MINIMALISTE
        ========================================= */
     .tabbar {
       position: absolute; bottom: 0; left: 0; right: 0;
@@ -207,7 +275,7 @@
     .tab[aria-current="page"] span.tab-label { display: inline; }
 
     /* =========================================
-       5. COMPOSANTS DASHBOARD (ACCUEIL)
+       5. COMPOSANTS DASHBOARD
        ========================================= */
     .section-row {
       display: flex; justify-content: space-between; align-items: center;
@@ -216,7 +284,6 @@
     .section-row h2 { font-size: 15px; font-weight: 600; color: var(--ink); letter-spacing: -0.2px; }
     .section-link { background: none; border: none; font-size: 12px; color: var(--muted); font-weight: 500; padding: 0; }
 
-    /* Carte vedette (style "My Project") */
     .featured-grid {
       display: grid; grid-template-columns: 1.55fr 1fr; gap: 10px;
       padding: 0 20px; margin-top: 6px;
@@ -224,6 +291,7 @@
     .feat-main {
       background: var(--surface-2); border: 1px solid var(--line); border-radius: 20px;
       padding: 16px; display: flex; flex-direction: column; justify-content: space-between; min-height: 136px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
     }
     .feat-kicker { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
     .feat-title { font-size: 17px; font-weight: 600; color: var(--ink); line-height: 1.25; }
@@ -243,29 +311,40 @@
     .feat-side {
       background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
       padding: 12px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
     }
-    .feat-side img { width: 56px; height: 56px; border-radius: 14px; object-fit: cover; }
+    .feat-side img { width: 58px; height: 58px; border-radius: 14px; object-fit: cover; }
     .feat-side-title { font-size: 12px; font-weight: 600; color: var(--ink); margin-top: 6px; }
     .feat-side-sub { font-size: 10px; color: var(--muted); }
 
-    /* Tuiles Boutiques (style "My Spaces") */
+    /* Tuiles Boutiques avec logos */
     .spaces-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 0 20px; }
     .space-tile {
       background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
-      padding: 14px 6px; display: flex; flex-direction: column; align-items: center; gap: 8px;
+      padding: 12px 6px; display: flex; flex-direction: column; align-items: center; gap: 8px;
       transition: all 0.2s;
     }
     .space-tile.active, .space-tile:active {
       background: var(--surface-2); border-color: var(--sand);
     }
-    .space-icon {
-      width: 32px; height: 32px; border-radius: 10px;
-      background: var(--sand-soft); color: var(--sand);
-      display: grid; place-items: center; font-family: var(--font-serif); font-weight: 600; font-size: 14px;
+    .brand-badge {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      display: grid; place-items: center;
+      overflow: hidden;
+      padding: 5px;
+    }
+    .brand-badge img {
+      width: 100%; height: 100%; object-fit: contain; display: block;
+    }
+    .brand-fallback {
+      font-family: var(--font-serif); font-weight: 700; font-size: 12px; color: #16120f;
+      letter-spacing: 0.4px;
     }
     .space-name { font-size: 11px; font-weight: 500; color: var(--ink); }
 
-    /* Outils Rapides (style "Quick Tools") */
+    /* Outils Rapides */
     .tools-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 20px; }
     .tool-card {
       background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
@@ -274,10 +353,12 @@
     }
     .tool-title { font-size: 13px; font-weight: 600; color: var(--ink); }
     .tool-desc { font-size: 11px; color: var(--muted); line-height: 1.35; margin-top: 3px; }
-    .tool-bottom { display: flex; align-items: center; justify-content: space-between; }
-    .tool-thumb { width: 42px; height: 32px; border-radius: 8px; object-fit: cover; border: 1px solid var(--line); }
+    .tool-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .tool-thumb {
+      width: 54px; height: 42px; border-radius: 10px; object-fit: cover;
+      border: 1px solid var(--line); background: #f2efe9;
+    }
 
-    /* Boîte de recherche de lien (collapsible ou intégrée) */
     .link-box {
       margin: 12px 20px 0; padding: 14px; border-radius: 18px;
       background: var(--surface-2); border: 1px solid var(--line);
@@ -292,7 +373,7 @@
       background: var(--sand); color: var(--sand-ink); display: grid; place-items: center;
     }
 
-    /* Grille Produits (style "Recent Projects" & Catalogue) */
+    /* Grille Produits */
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 20px; }
     .tile {
       position: relative; border-radius: 18px; overflow: hidden;
@@ -323,7 +404,6 @@
       background: #d5bfa3; color: #16120f; display: grid; place-items: center;
     }
 
-    /* Boutons génériques */
     .btn-pill {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       height: 48px; padding: 0 22px; border-radius: 999px;
@@ -388,12 +468,34 @@
     .check { display: flex; gap: 10px; font-size: 12px; color: var(--muted); line-height: 1.4; }
     .check input { accent-color: var(--sand); width: 16px; height: 16px; margin-top: 2px; }
 
-    .empty { text-align: center; padding: 56px 24px; }
+    .empty { text-align: center; padding: 48px 24px; }
     .empty .ic { width: 42px; height: 42px; color: var(--muted); margin-bottom: 12px; }
     .empty h2 { font-size: 18px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
     .empty p { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
 
-    /* Fiche produit (Style Écran 3) */
+    .parcel-visual-banner {
+      margin: 0 20px 18px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #f2efe9;
+      position: relative;
+    }
+    .parcel-visual-banner img {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+      display: block;
+    }
+    .parcel-visual-caption {
+      padding: 12px 14px;
+      background: var(--surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+
     #product-sheet {
       position: absolute; inset: 0; z-index: 40; background: var(--bg);
       transform: translateY(100%); transition: transform 0.32s cubic-bezier(.2,.8,.2,1);
@@ -414,7 +516,6 @@
     }
     .sheet-pill-tab.active { background: var(--sand); color: var(--sand-ink); border-color: var(--sand); }
 
-    /* Modales */
     .modal {
       position: absolute; inset: 0; z-index: 50;
       display: flex; align-items: flex-end; justify-content: center;
@@ -437,7 +538,6 @@
     .pay-opt input { accent-color: var(--sand); width: 18px; height: 18px; }
     .pay-opt:has(input:checked) { border-color: var(--sand); background: var(--sand-soft); }
 
-    /* Timeline suivi */
     .timeline { margin: 0 20px; padding-left: 8px; }
     .step { position: relative; padding: 0 0 26px 28px; color: var(--muted); font-size: 13px; }
     .step::before { content: ''; position: absolute; left: 7px; top: 5px; bottom: -5px; width: 2px; background: var(--line); }
@@ -452,7 +552,6 @@
     .step.active { color: var(--ink); font-weight: 600; }
     .step.active .step-dot { border-color: var(--sand); background: var(--sand); }
 
-    /* Carte membre & Profil */
     .member-card {
       margin: 0 20px 20px; padding: 22px;
       background: linear-gradient(135deg, var(--surface-2), var(--surface));
@@ -486,9 +585,19 @@
 </head>
 <body data-theme="dark">
 
-<!-- SPLASH SCREEN (ÉCRAN 1) -->
+<!-- ARRIÈRE-PLAN 3D VISIBLE -->
+<div class="bg-3d-stage" id="bg-3d-stage" aria-hidden="true">
+  <div class="bg-3d-orb"></div>
+  <div class="bg-3d-grid"></div>
+  <div class="bg-3d-layer l1"></div>
+  <div class="bg-3d-layer l2"></div>
+</div>
+
+<!-- SPLASH SCREEN (SACS SHOPPING EN RELIEF) -->
 <div id="splash-screen" onclick="enterApp()">
-  <img class="splash-bg" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=800&auto=format&fit=crop" alt="">
+  <div class="splash-bg-wrap">
+    <img class="splash-bg" id="splash-shopping-img" alt="Sacs shopping LowkeyExpress">
+  </div>
   <div class="splash-grad"></div>
 
   <div class="splash-top">
@@ -532,8 +641,8 @@
 
 <!-- COQUE APPLICATION -->
 <div class="shell" id="shell">
-  
-  <!-- TOPBAR (STYLE ÉCRAN 2) -->
+
+  <!-- TOPBAR -->
   <header class="topbar">
     <div class="user-greet" data-go="profile">
       <div class="user-avatar-sm" id="top-avatar">AK</div>
@@ -555,10 +664,10 @@
 
   <main class="scroller" id="scroller">
 
-    <!-- ================= ACCUEIL / DASHBOARD (ÉCRAN 2) ================= -->
+    <!-- ================= ACCUEIL / DASHBOARD ================= -->
     <section class="view" id="view-shop" data-view="shop">
-      
-      <!-- 1. CARTES VEDETTES EN HAUT -->
+
+      <!-- 1. CARTES VEDETTES -->
       <div class="featured-grid">
         <div class="feat-main">
           <div>
@@ -568,9 +677,9 @@
           <div class="feat-footer">
             <div style="display:flex; align-items:center;">
               <div class="feat-avatars">
-                <img src="https://images.unsplash.com/photo-1544257468-5871b8756f2c?q=80&w=120&auto=format&fit=crop" alt="">
-                <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?q=80&w=120&auto=format&fit=crop" alt="">
-                <img src="https://images.unsplash.com/photo-1584916201218-f4242ceb4809?q=80&w=120&auto=format&fit=crop" alt="">
+                <img id="feat-av-1" alt="">
+                <img id="feat-av-2" alt="">
+                <img id="feat-av-3" alt="">
               </div>
               <span class="feat-tag">4 maisons</span>
             </div>
@@ -581,7 +690,7 @@
         </div>
 
         <div class="feat-side" onclick="openSheet(catalog[0])" style="cursor:pointer;">
-          <img src="https://images.unsplash.com/photo-1544257468-5871b8756f2c?q=80&w=200&auto=format&fit=crop" alt="Abaya">
+          <img id="feat-side-img" alt="Abaya Moka">
           <div>
             <div class="feat-side-title">Abaya Moka</div>
             <div class="feat-side-sub">320,00 TND</div>
@@ -589,31 +698,43 @@
         </div>
       </div>
 
-      <!-- 2. BOUTIQUES PARTENAIRES (STYLE "MY SPACES") -->
+      <!-- 2. BOUTIQUES PARTENAIRES (LOGOS) -->
       <div class="section-row">
         <h2 data-i18n="our_houses">Maisons & Boutiques</h2>
         <button type="button" class="section-link" onclick="filterByBrand('all')" data-i18n="see_all">Tout voir</button>
       </div>
       <div class="spaces-row" id="brand-tiles">
         <button type="button" class="space-tile" data-brand="Zara" onclick="filterByBrand('Zara')">
-          <div class="space-icon">Z</div>
+          <div class="brand-badge">
+            <img id="logo-zara" alt="Zara">
+            <span class="brand-fallback" hidden>ZARA</span>
+          </div>
           <span class="space-name">Zara</span>
         </button>
         <button type="button" class="space-tile" data-brand="Bershka" onclick="filterByBrand('Bershka')">
-          <div class="space-icon">B</div>
+          <div class="brand-badge">
+            <img id="logo-bershka" alt="Bershka">
+            <span class="brand-fallback" hidden>B</span>
+          </div>
           <span class="space-name">Bershka</span>
         </button>
         <button type="button" class="space-tile" data-brand="Stradivarius" onclick="filterByBrand('Stradivarius')">
-          <div class="space-icon">S</div>
+          <div class="brand-badge">
+            <img id="logo-stradi" alt="Stradivarius">
+            <span class="brand-fallback" hidden>LK</span>
+          </div>
           <span class="space-name">Stradi.</span>
         </button>
         <button type="button" class="space-tile" data-brand="Pull&Bear" onclick="filterByBrand('Pull&Bear')">
-          <div class="space-icon">P</div>
-          <span class="space-name">Pull&Bear</span>
+          <div class="brand-badge">
+            <img id="logo-pullbear" alt="Pull&Bear">
+            <span class="brand-fallback" hidden>P&amp;B</span>
+          </div>
+          <span class="space-name">Pull&amp;Bear</span>
         </button>
       </div>
 
-      <!-- 3. OUTILS RAPIDES (STYLE "QUICK TOOLS") -->
+      <!-- 3. OUTILS RAPIDES -->
       <div class="section-row">
         <h2 data-i18n="quick_tools">Services Rapides</h2>
       </div>
@@ -625,23 +746,23 @@
           </div>
           <div class="tool-bottom">
             <span class="circle-arrow" style="width:26px; height:26px;"><svg class="ic ic-sm"><use href="#i-link"/></svg></span>
-            <img class="tool-thumb" src="https://images.unsplash.com/photo-1584916201218-f4242ceb4809?q=80&w=200&auto=format&fit=crop" alt="">
+            <img class="tool-thumb" id="tool-thumb-link" alt="">
           </div>
         </button>
 
         <button type="button" class="tool-card" data-go="tracking">
           <div>
             <div class="tool-title" data-i18n="tracking_short">Suivi Colis</div>
-            <div class="tool-desc" data-i18n="tracking_desc">De Tunis jusqu'à Kinshasa.</div>
+            <div class="tool-desc" data-i18n="tracking_desc">Colis, ticket &amp; QR de suivi.</div>
           </div>
           <div class="tool-bottom">
             <span class="circle-arrow" style="width:26px; height:26px;"><svg class="ic ic-sm"><use href="#i-arrow"/></svg></span>
-            <img class="tool-thumb" src="https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=200&auto=format&fit=crop" alt="">
+            <img class="tool-thumb" id="tool-thumb-parcel" alt="Colis et reçu">
           </div>
         </button>
       </div>
 
-      <!-- CHAMPS RECHERCHE LIEN -->
+      <!-- RECHERCHE LIEN -->
       <div class="link-box" id="link-finder-box">
         <div style="font-size:12px; font-weight:600; color:var(--sand);" data-i18n="paste_link_label">Commander un article externe</div>
         <form class="finder-row" id="search-form" novalidate>
@@ -651,7 +772,7 @@
         <div id="search-status" style="font-size:11px; margin-top:8px; color:var(--danger);" hidden></div>
       </div>
 
-      <!-- 4. SÉLECTION RÉCENTE / CATALOGUE (STYLE "RECENT PROJECTS") -->
+      <!-- 4. COLLECTION -->
       <div class="section-row" id="catalog-anchor">
         <h2 id="catalog-title" data-i18n="collection">La Collection</h2>
         <button type="button" class="section-link" id="reset-filter-btn" onclick="filterByBrand('all')" hidden data-i18n="see_all">Tout voir</button>
@@ -662,7 +783,7 @@
     <!-- ================= PANIER ================= -->
     <section class="view" id="view-cart" data-view="cart" hidden>
       <h1 class="page-title" data-i18n="my_cart">Votre Panier</h1>
-      
+
       <div class="empty" id="cart-empty" hidden>
         <svg class="ic"><use href="#i-bag"/></svg>
         <h2 data-i18n="cart_empty">Votre panier est vide</h2>
@@ -672,7 +793,7 @@
 
       <div id="cart-content" hidden>
         <div id="cart-items"></div>
-        
+
         <div class="deliver-box">
           <div style="display:flex; align-items:center; gap:10px;">
             <svg class="ic" style="color:var(--sand);"><use href="#i-box"/></svg>
@@ -712,7 +833,7 @@
             <label class="check"><input type="checkbox" class="cond-check" id="cond-cgv"><span data-i18n="cond_cgv">J'accepte les conditions générales de vente.</span></label>
           </div>
           <p id="cond-error" style="color:var(--danger); font-size:12px; text-align:center; margin-bottom:12px;" hidden data-i18n="check_error">Veuillez cocher les deux cases.</p>
-          
+
           <button class="btn-pill btn-block" type="submit" id="btn-order" data-i18n="proceed_pay">Procéder au paiement</button>
         </form>
       </div>
@@ -721,7 +842,15 @@
     <!-- ================= SUIVI ================= -->
     <section class="view" id="view-tracking" data-view="tracking" hidden>
       <h1 class="page-title" data-i18n="tracking">Suivi de commande</h1>
-      
+
+      <div class="parcel-visual-banner">
+        <img id="tracking-parcel-img" alt="Colis, ticket de caisse et QR code">
+        <div class="parcel-visual-caption">
+          <span style="font-weight:600; color:var(--ink);">Bordereau &amp; Colis Tunis → Kinshasa</span>
+          <span style="color:var(--sand); font-weight:600;">QR Vérifié</span>
+        </div>
+      </div>
+
       <div class="empty" id="track-auth-required">
         <svg class="ic"><use href="#i-lock"/></svg>
         <h2 data-i18n="auth_required">Connexion requise</h2>
@@ -745,7 +874,7 @@
     <!-- ================= PROFIL ================= -->
     <section class="view" id="view-profile" data-view="profile" hidden>
       <h1 class="page-title" data-i18n="my_account">Mon Espace</h1>
-      
+
       <div class="member-card">
         <div class="mc-brand" data-i18n="privilege_card">Carte Privilège</div>
         <div class="mc-title">Lowkey<br>Express</div>
@@ -753,28 +882,26 @@
         <div class="mc-status"><span style="width:6px; height:6px; background:var(--sand); border-radius:50%; display:inline-block;"></span> <span id="mc-status-text" data-i18n="visitor">Membre Privilège</span></div>
       </div>
 
-      <!-- VUE CONNECTÉE -->
       <div id="profile-logged-in" hidden>
         <div class="list">
           <button class="row" data-go="tracking"><span class="row-main"><svg class="ic"><use href="#i-box"/></svg><span data-i18n="my_orders">Mes commandes</span></span><svg class="ic ic-sm"><use href="#i-chevron"/></svg></button>
           <button class="row" onclick="handleLogout()" style="color:var(--danger);"><span class="row-main"><svg class="ic" style="stroke:var(--danger);"><use href="#i-back"/></svg><span data-i18n="logout">Se déconnecter</span></span></button>
         </div>
-        
+
         <div id="admin-access" hidden style="margin: 0 20px 18px;">
           <button class="btn-pill btn-block" style="margin:0; width:100%;" onclick="showView('admin')">👑 <span data-i18n="admin_space">Espace Patronne</span></button>
         </div>
       </div>
 
-      <!-- VUE DÉCONNECTÉE -->
       <div id="profile-logged-out">
         <p class="auth-note" data-i18n="auth_note">La création de compte est <b>optionnelle</b> pour commander, mais requise pour le suivi en temps réel.</p>
-        
+
         <div class="auth-box">
           <div class="auth-tabs">
             <div class="auth-tab active" onclick="switchAuthTab('login')" id="tab-login" data-i18n="login">Connexion</div>
             <div class="auth-tab" onclick="switchAuthTab('signup')" id="tab-signup" data-i18n="signup">Inscription</div>
           </div>
-          
+
           <form id="auth-form">
             <div class="field" id="field-nom" hidden><label data-i18n="full_name">Nom complet</label><input type="text" id="auth-nom"></div>
             <div class="field"><label data-i18n="email">Email</label><input type="email" id="auth-email" required></div>
@@ -785,7 +912,6 @@
         </div>
       </div>
 
-      <!-- PARAMÈTRES -->
       <div class="list" style="margin-top:20px;">
         <button class="row" onclick="toggleTheme()">
           <span class="row-main"><svg class="ic"><use href="#i-sun"/></svg><span data-i18n="theme">Apparence</span></span>
@@ -808,7 +934,7 @@
         <button class="icon-pill" onclick="showView('profile')"><svg class="ic ic-sm"><use href="#i-back"/></svg></button>
         <h1 class="page-title" style="padding:0;" data-i18n="about_title">Notre Maison</h1>
       </div>
-      
+
       <div style="padding: 8px 20px 30px;">
         <p class="about-text">
           <b style="color:var(--ink);" data-i18n="about_p1_title">Notre Mission :</b><br>
@@ -816,7 +942,7 @@
         </p>
         <p class="about-text">
           <b style="color:var(--ink);" data-i18n="about_p2_title">Comment ça marche ?</b><br>
-          <span data-i18n="about_p2_text">Vous repérez une pièce chez Zara, Bershka, Stradivarius ou Pull&Bear ? Collez simplement le lien. Nos équipes à Tunis se chargent de l'achat, du contrôle qualité et de l'expédition sécurisée.</span>
+          <span data-i18n="about_p2_text">Vous repérez une pièce chez Zara, Bershka, Stradivarius ou Pull&amp;Bear ? Collez simplement le lien. Nos équipes à Tunis se chargent de l'achat, du contrôle qualité et de l'expédition sécurisée.</span>
         </p>
         <p class="about-text">
           <b style="color:var(--ink);" data-i18n="about_p3_title">Suivi Transparent :</b><br>
@@ -837,7 +963,7 @@
 
   </main>
 
-  <!-- BARRE DE NAVIGATION MINIMALISTE (ÉCRAN 2) -->
+  <!-- BARRE DE NAVIGATION -->
   <nav class="tabbar" aria-label="Navigation principale">
     <button class="tab" type="button" data-tab="shop" aria-current="page">
       <svg class="ic ic-sm"><use href="#i-home"/></svg><span class="tab-label" data-i18n="nav_home">Accueil</span>
@@ -853,7 +979,7 @@
     </button>
   </nav>
 
-  <!-- FICHE PRODUIT (STYLE ÉCRAN 3) -->
+  <!-- FICHE PRODUIT -->
   <div id="product-sheet">
     <div class="sheet-hero">
       <img id="sheet-img" alt="">
@@ -939,6 +1065,23 @@
 'use strict';
 
 // ==========================================
+// ASSETS VISUELS (LOGOS, SACS & COLIS)
+// ==========================================
+const ASSETS = {
+  // Remplace ces URLs par tes liens hébergés si tu souhaites fixer les images fournies
+  logoSymbol: '',
+  logoPullAndBear: '',
+  logoZara: '',
+  logoBershka: '',
+  shoppingBagsHero: 'https://images.unsplash.com/photo-1544257468-5871b8756f2c?q=80&w=900&auto=format&fit=crop',
+  parcelReceiptQr: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=800&auto=format&fit=crop',
+  prodAbaya: 'https://images.unsplash.com/photo-1544257468-5871b8756f2c?q=80&w=600&auto=format&fit=crop',
+  prodRobe: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?q=80&w=600&auto=format&fit=crop',
+  prodSac: 'https://images.unsplash.com/photo-1584916201218-f4242ceb4809?q=80&w=600&auto=format&fit=crop',
+  prodParfum: 'https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=600&auto=format&fit=crop'
+};
+
+// ==========================================
 // CONFIGURATION SUPABASE
 // ==========================================
 const SUPABASE_URL = 'https://vplzpowrcjuyvnszumm.supabase.co';
@@ -954,14 +1097,14 @@ const CONFIG = {
 };
 
 const catalog = [
-  { ref: "AB-001", brand: "Zara", title: "Abaya Satin Moka", priceTND: 320.00, type: "Abayas", img: "https://images.unsplash.com/photo-1544257468-5871b8756f2c?q=80&w=600&auto=format&fit=crop", sizes: ["S","M","L"], colors: [{name:"Moka", hex:"#4a3525"}, {name:"Sable", hex:"#d5bfa3"}] },
-  { ref: "RB-002", brand: "Stradivarius", title: "Robe Drapée Crème", priceTND: 280.00, type: "Robes", img: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?q=80&w=600&auto=format&fit=crop", sizes: ["S","M","L"], colors: [{name:"Crème", hex:"#e6dcd1"}] },
-  { ref: "SC-004", brand: "Bershka", title: "Sac Structuré Espresso", priceTND: 420.00, type: "Sacs", img: "https://images.unsplash.com/photo-1584916201218-f4242ceb4809?q=80&w=600&auto=format&fit=crop", sizes: ["Unique"], colors: [{name:"Espresso", hex:"#2b1e16"}] },
-  { ref: "PR-005", brand: "Pull&Bear", title: "Élixir Ambre & Vanille", priceTND: 150.00, type: "Parfums", img: "https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=600&auto=format&fit=crop", sizes: ["50ml", "100ml"], colors: [] }
+  { ref: "AB-001", brand: "Zara", title: "Abaya Satin Moka", priceTND: 320.00, type: "Abayas", img: ASSETS.prodAbaya, sizes: ["S","M","L"], colors: [{name:"Moka", hex:"#4a3525"}, {name:"Sable", hex:"#d5bfa3"}] },
+  { ref: "RB-002", brand: "Stradivarius", title: "Robe Drapée Crème", priceTND: 280.00, type: "Robes", img: ASSETS.prodRobe, sizes: ["S","M","L"], colors: [{name:"Crème", hex:"#e6dcd1"}] },
+  { ref: "SC-004", brand: "Bershka", title: "Sac Structuré Espresso", priceTND: 420.00, type: "Sacs", img: ASSETS.prodSac, sizes: ["Unique"], colors: [{name:"Espresso", hex:"#2b1e16"}] },
+  { ref: "PR-005", brand: "Pull&Bear", title: "Élixir Ambre & Vanille", priceTND: 150.00, type: "Parfums", img: ASSETS.prodParfum, sizes: ["50ml", "100ml"], colors: [] }
 ].map(p => ({ ...p, currency: 'TND' }));
 
 const STEPS = ["Commande validée", "Paiement reçu", "Achat en boutique (Tunis)", "Expédition internationale", "Arrivée à Kinshasa", "En cours de livraison", "Livré"];
-const PLACEHOLDER = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 100"><rect width="80" height="100" fill="#1c1714"/></svg>');
+const PLACEHOLDER = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 100"><rect width="80" height="100" fill="#26201c"/></svg>');
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -980,6 +1123,63 @@ const store = {
 function safeImg(url) { try { const u = new URL(url, location.href); return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : ''; } catch { return ''; } }
 function waLink(text) { return CONFIG.WHATSAPP ? `https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(text)}` : ''; }
 
+function bindImage(imgEl, url, fallbackUrl = ASSETS.prodSac) {
+  if (!imgEl) return;
+  const cleanUrl = safeImg(url) || fallbackUrl;
+  imgEl.src = cleanUrl;
+  imgEl.onerror = () => {
+    imgEl.onerror = null;
+    imgEl.src = fallbackUrl || PLACEHOLDER;
+  };
+}
+
+function bindBrandLogo(imgId, url) {
+  const imgEl = $(imgId);
+  if (!imgEl) return;
+  const fallbackSpan = imgEl.nextElementSibling;
+  const cleanUrl = safeImg(url);
+  if (!cleanUrl) {
+    imgEl.hidden = true;
+    if (fallbackSpan) fallbackSpan.hidden = false;
+    return;
+  }
+  imgEl.hidden = false;
+  if (fallbackSpan) fallbackSpan.hidden = true;
+  imgEl.src = cleanUrl;
+  imgEl.onerror = () => {
+    imgEl.hidden = true;
+    if (fallbackSpan) fallbackSpan.hidden = false;
+  };
+}
+
+function hydrateVisuals() {
+  bindImage($('splash-shopping-img'), ASSETS.shoppingBagsHero, ASSETS.prodSac);
+  bindImage($('feat-av-1'), ASSETS.prodAbaya);
+  bindImage($('feat-av-2'), ASSETS.prodRobe);
+  bindImage($('feat-av-3'), ASSETS.prodSac);
+  bindImage($('feat-side-img'), ASSETS.prodAbaya);
+  bindImage($('tool-thumb-link'), ASSETS.prodSac);
+  bindImage($('tool-thumb-parcel'), ASSETS.parcelReceiptQr, ASSETS.prodParfum);
+  bindImage($('tracking-parcel-img'), ASSETS.parcelReceiptQr, ASSETS.prodSac);
+
+  bindBrandLogo('logo-zara', ASSETS.logoZara);
+  bindBrandLogo('logo-bershka', ASSETS.logoBershka);
+  bindBrandLogo('logo-stradi', ASSETS.logoSymbol);
+  bindBrandLogo('logo-pullbear', ASSETS.logoPullAndBear);
+}
+
+// Mouvement 3D subtil de l'arrière-plan
+(function init3DBackground() {
+  const stage = $('bg-3d-stage');
+  if (!stage) return;
+  document.addEventListener('pointermove', (e) => {
+    const nx = (e.clientX / window.innerWidth) - 0.5;
+    const ny = (e.clientY / window.innerHeight) - 0.5;
+    stage.style.setProperty('--rx', `${(14 - ny * 12).toFixed(1)}deg`);
+    stage.style.setProperty('--ry', `${(-10 + nx * 14).toFixed(1)}deg`);
+  });
+})();
+
 // ==========================================
 // TRADUCTIONS FR / EN
 // ==========================================
@@ -988,7 +1188,7 @@ const translations = {
     welcome_back: "Bienvenue,", new_collection: "Sélection Privée", hero_title: "Collection<br>Tunis • Kinshasa",
     our_houses: "Maisons & Boutiques", see_all: "Tout voir", quick_tools: "Services Rapides",
     search_title: "Import par Lien", search_desc: "Collez un lien Zara ou Bershka.",
-    tracking_short: "Suivi Colis", tracking_desc: "De Tunis jusqu'à Kinshasa.",
+    tracking_short: "Suivi Colis", tracking_desc: "Colis, ticket & QR de suivi.",
     paste_link_label: "Commander un article externe", collection: "La Collection",
     my_cart: "Votre Panier", cart_empty: "Votre panier est vide", cart_empty_desc: "Découvrez notre sélection et ajoutez des pièces.", see_collection: "Voir la collection",
     delivery: "Expédition Express", delivery_time: "3 à 5 jours ouvrés • Tunis → Kinshasa", fixed_fee: "40 TND",
@@ -1016,7 +1216,7 @@ const translations = {
     welcome_back: "Welcome back,", new_collection: "Private Selection", hero_title: "Collection<br>Tunis • Kinshasa",
     our_houses: "Houses & Boutiques", see_all: "See All", quick_tools: "Quick Services",
     search_title: "Import by Link", search_desc: "Paste a Zara or Bershka link.",
-    tracking_short: "Parcel Tracking", tracking_desc: "From Tunis to Kinshasa.",
+    tracking_short: "Parcel Tracking", tracking_desc: "Parcels, receipt & QR tracking.",
     paste_link_label: "Order an external item", collection: "The Collection",
     my_cart: "Your Cart", cart_empty: "Your cart is empty", cart_empty_desc: "Discover our selection and add items.", see_collection: "See collection",
     delivery: "Express Shipping", delivery_time: "3–5 business days • Tunis → Kinshasa", fixed_fee: "40 TND",
@@ -1090,7 +1290,7 @@ function updateAuthUI() {
   const isLoggedIn = !!currentUser;
   $('profile-logged-in').hidden = !isLoggedIn;
   $('profile-logged-out').hidden = isLoggedIn;
-  
+
   if (isLoggedIn) {
     const name = currentUser.user_metadata?.full_name || currentUser.email.split('@')[0];
     $('mc-name').textContent = name.toUpperCase();
@@ -1123,9 +1323,9 @@ $('auth-form').addEventListener('submit', async (e) => {
   const nom = $('auth-nom').value.trim();
   const btn = $('auth-submit');
   const errBox = $('auth-error');
-  
+
   btn.disabled = true; btn.textContent = 'Patientez...'; errBox.hidden = true;
-  
+
   try {
     if (isLogin) {
       const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
@@ -1231,7 +1431,7 @@ function renderProducts() {
   $('product-grid').innerHTML = list.map(p => `
     <button type="button" class="tile" data-ref="${esc(p.ref)}">
       <div class="tile-media">
-        <img src="${esc(p.img)}" alt="${esc(p.title)}" loading="lazy">
+        <img src="${esc(p.img || PLACEHOLDER)}" alt="${esc(p.title)}" loading="lazy" onerror="this.onerror=null;this.src='${esc(ASSETS.prodSac)}'">
         <div class="tile-grad"></div>
         <span class="heart-btn"><svg class="ic ic-sm"><use href="#i-heart"/></svg></span>
         <div class="tile-overlay-info">
@@ -1265,7 +1465,7 @@ $('search-form').addEventListener('submit', (e) => {
       ref: "EXT-" + Date.now().toString().slice(-4),
       brand: "Import Sur Lien",
       title: "Article Sélectionné",
-      img: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=600&auto=format&fit=crop",
+      img: ASSETS.prodSac,
       priceTND: 185.00,
       sizes: ["S", "M", "L"],
       colors: [{ name: "Standard", hex: "#d5bfa3" }],
@@ -1277,16 +1477,16 @@ $('search-form').addEventListener('submit', (e) => {
 
 function openSheet(p) {
   state.product = p; state.qty = 1;
-  $('sheet-img').src = p.img || PLACEHOLDER;
+  bindImage($('sheet-img'), p.img, ASSETS.prodSac);
   $('sheet-brand').textContent = p.brand;
   $('sheet-title').textContent = p.title;
   $('sheet-ref').textContent = p.ref ? 'Réf. ' + p.ref : '';
   state.color = p.colors[0] || { name: 'Standard' };
-  
+
   $('color-group').hidden = p.colors.length === 0;
   $('sheet-colors').innerHTML = p.colors.map((c, i) => c.hex ? `<button type="button" style="background:${c.hex}; width:28px; height:28px; border-radius:50%; border:2px solid ${i===0?'var(--sand)':'transparent'};" onclick="document.querySelectorAll('#sheet-colors button').forEach(b=>b.style.border='2px solid transparent'); this.style.border='2px solid var(--sand)'; state.color=state.product.colors[${i}]; document.getElementById('color-value').textContent=state.color.name;"></button>` : '').join('');
   $('color-value').textContent = state.color.name;
-  
+
   state.size = p.sizes[0];
   $('sheet-sizes').innerHTML = p.sizes.map((s, i) => `<button type="button" style="padding:8px 16px; border-radius:999px; border:1px solid ${i===0?'var(--sand)':'var(--line)'}; background:${i===0?'var(--sand)':'var(--surface)'}; color:${i===0?'var(--sand-ink)':'var(--ink)'}; font-weight:600; font-size:12px;" onclick="document.querySelectorAll('#sheet-sizes button').forEach(b=>{b.style.border='1px solid var(--line)'; b.style.color='var(--ink)'; b.style.background='var(--surface)'}); this.style.border='1px solid var(--sand)'; this.style.color='var(--sand-ink)'; this.style.background='var(--sand)'; state.size='${s}'; document.getElementById('size-value').textContent=state.size;">${s}</button>`).join('');
   $('size-value').textContent = state.size;
@@ -1321,10 +1521,10 @@ function renderCart() {
   $('cart-empty').hidden = !empty;
   $('cart-content').hidden = empty;
   if (empty) { $('cart-items').innerHTML = ''; return; }
-  
+
   $('cart-items').innerHTML = state.cart.map((it, i) => `
     <article class="cart-item">
-      <img src="${esc(it.img || PLACEHOLDER)}" alt="">
+      <img src="${esc(it.img || PLACEHOLDER)}" alt="" onerror="this.onerror=null;this.src='${esc(ASSETS.prodSac)}'">
       <div class="ci-info">
         <div class="ci-name">${esc(it.title)}</div>
         <div class="ci-meta">${esc(it.brand)} · ${esc(it.size)} · ${esc(it.color)}</div>
@@ -1339,7 +1539,7 @@ function renderCart() {
         <div class="ci-price">${tnd(it.priceTND * it.qty)}</div>
       </div>
     </article>`).join('');
-  
+
   const t = totals();
   $('s-sub').textContent = tnd(t.sub);
   $('s-ship').textContent = tnd(CONFIG.FRAIS_FIXES);
@@ -1371,7 +1571,7 @@ $('confirm-pay-btn').addEventListener('click', async () => {
   $('pay-error').hidden = true;
   const btn = $('confirm-pay-btn');
   btn.disabled = true; btn.textContent = 'Traitement...';
-  
+
   const t = totals();
   const order = {
     numero_commande: `LE-${Date.now().toString().slice(-6)}`,
@@ -1457,6 +1657,7 @@ function toast(message, opts = {}) {
 }
 
 (function init() {
+  hydrateVisuals();
   updateBadge();
   renderProducts();
   showView('shop');
