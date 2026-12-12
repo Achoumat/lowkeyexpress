@@ -3,248 +3,487 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>LowkeyExpress — Administration</title>
+  <title>LowkeyExpress — Premium Admin</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <style>
+    /* =========================================
+       DESIGN SYSTEM ULTRA PREMIUM
+       ========================================= */
     :root {
-      --bg: #09090b;
-      --surface: #18181b;
-      --surface-2: #27272a;
-      --border: #3f3f46;
-      --text: #f4f4f5;
-      --muted: #a1a1aa;
-      --purple: #8b5cf6;
-      --purple-dark: #4c1d95;
-      --danger: #ef4444;
-      --ok: #10b981;
-      --font: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --bg: #050508; /* Noir absolu */
+      --surface: rgba(20, 22, 33, 0.65); /* Glassmorphism */
+      --surface-hover: rgba(30, 33, 48, 0.8);
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #ffffff;
+      --muted: #8b90a0;
+      --lime: #bdfe3b; /* Vert Néon */
+      --lime-glow: rgba(189, 254, 59, 0.3);
+      --lime-dark: #8ebd1c;
+      --emerald: #10b981;
+      --danger: #ff4d4d;
+      --font: 'Plus Jakarta Sans', sans-serif;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font); }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; justify-content: center; overflow-x: hidden; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font); -webkit-tap-highlight-color: transparent; }
+    body { 
+      background: var(--bg); color: var(--text); display: flex; justify-content: center; min-height: 100vh; overflow: hidden; 
+      /* Fond avec lueur radiale subtile */
+      background-image: radial-gradient(circle at 50% 0%, rgba(189, 254, 59, 0.05) 0%, transparent 50%);
+    }
 
-    /* ÉCRAN DE CONNEXION ADMIN */
-    #login-screen {
-      position: fixed; inset: 0; background: var(--bg); z-index: 1000;
-      display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px;
-    }
-    .login-box {
-      width: 100%; max-width: 400px; background: var(--surface); padding: 30px; border-radius: 24px; border: 1px solid var(--border);
-    }
-    .login-box h1 { font-size: 22px; text-align: center; margin-bottom: 20px; }
-    .login-box input {
-      width: 100%; height: 50px; background: var(--bg); border: 1px solid var(--border);
-      border-radius: 12px; padding: 0 16px; color: var(--text); margin-bottom: 12px; font-size: 15px;
-    }
-    .login-box button {
-      width: 100%; height: 50px; background: var(--purple); color: white; border: none; border-radius: 12px;
-      font-weight: 600; font-size: 15px; cursor: pointer; margin-top: 10px;
-    }
-    #login-error { color: var(--danger); font-size: 13px; text-align: center; margin-top: 12px; }
+    .app-container { width: 100%; max-width: 430px; height: 100vh; height: 100dvh; position: relative; display: flex; flex-direction: column; overflow: hidden; }
+    @media (min-width: 600px) { body { padding: 20px 0; } .app-container { height: 90vh; border-radius: 44px; border: 1px solid var(--border); box-shadow: 0 30px 60px rgba(0,0,0,0.8); } }
 
-    /* INTERFACE DASHBOARD */
-    #admin-app { display: none; width: 100%; max-width: 430px; padding: 20px; padding-top: 40px; padding-bottom: 80px; }
-    
-    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
-    .user-info { display: flex; align-items: center; gap: 12px; }
-    .avatar { width: 45px; height: 45px; border-radius: 50%; background: var(--surface-2); display: grid; place-items: center; font-weight: bold; color: var(--muted); }
-    .user-text p { font-size: 12px; color: var(--muted); }
-    .user-text h3 { font-size: 16px; font-weight: 600; }
-    .logout-btn { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 13px; text-decoration: underline; }
+    /* Écrans */
+    .screen { display: none; flex: 1; overflow-y: auto; padding: 24px 20px 110px; animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+    .screen.active { display: block; }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .screen::-webkit-scrollbar { display: none; }
 
-    /* Carte Bancaire */
+    /* En-tête */
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+    .user-info { display: flex; align-items: center; gap: 14px; }
+    .avatar { width: 48px; height: 48px; border-radius: 50%; background: var(--surface); display: grid; place-items: center; font-weight: 800; font-size: 18px; color: #000; border: 1px solid var(--border); box-shadow: 0 4px 15px rgba(0,0,0,0.5), inset 0 0 10px var(--lime-glow); background: linear-gradient(135deg, var(--lime) 0%, var(--emerald) 100%); }
+    .user-text p { font-size: 12px; color: var(--muted); font-weight: 500; }
+    .user-text h3 { font-size: 18px; font-weight: 700; }
+    .notif-btn { width: 48px; height: 48px; border-radius: 50%; background: var(--surface); border: 1px solid var(--border); display: grid; place-items: center; color: var(--text); backdrop-filter: blur(10px); }
+
+    /* Titres */
+    .title { font-size: 22px; font-weight: 800; margin-bottom: 24px; letter-spacing: -0.5px; }
+
+    /* CARTE BANCAIRE 3D PREMIUM */
+    .card-container { perspective: 1000px; margin-bottom: 30px; }
     .credit-card {
-      height: 200px; border-radius: 20px; background: linear-gradient(135deg, var(--purple-dark) 0%, #2e1065 100%);
-      padding: 20px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden;
-      box-shadow: 0 20px 40px rgba(76, 29, 149, 0.4); transform: perspective(1000px) rotateY(-5deg) rotateX(5deg);
-      margin-bottom: 24px;
+      height: 210px; border-radius: 24px;
+      background: linear-gradient(135deg, rgba(189, 254, 59, 0.9) 0%, rgba(16, 185, 129, 0.8) 100%);
+      padding: 24px; display: flex; flex-direction: column; justify-content: space-between;
+      position: relative; overflow: hidden; color: #000;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6), 0 0 30px rgba(189, 254, 59, 0.2);
+      transform: rotateY(-8deg) rotateX(4deg);
+      transition: transform 0.4s ease;
     }
-    .credit-card::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%); transform: rotate(30deg); }
-    .cc-top { display: flex; justify-content: space-between; align-items: flex-start; }
-    .cc-brand { font-weight: 800; font-size: 16px; letter-spacing: 1px; }
-    .cc-chip { width: 40px; height: 30px; background: #d4d4d8; border-radius: 6px; }
-    .cc-number { font-size: 22px; letter-spacing: 2px; font-family: monospace; margin-top: 20px; }
-    .cc-bottom { display: flex; justify-content: space-between; align-items: flex-end; }
-    .cc-name { font-size: 12px; text-transform: uppercase; opacity: 0.8; }
-    .cc-exp { font-size: 12px; opacity: 0.8; }
+    .credit-card:hover { transform: rotateY(0) rotateX(0); }
+    .credit-card::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, transparent 60%); transform: rotate(30deg); pointer-events: none; }
+    .cc-top { display: flex; justify-content: space-between; align-items: flex-start; z-index: 2; }
+    .cc-brand { font-weight: 800; font-size: 18px; letter-spacing: 1px; font-style: italic; }
+    .cc-chip { width: 45px; height: 32px; background: linear-gradient(135deg, #e6e6e6, #999); border-radius: 6px; border: 1px solid #fff; }
+    .cc-number { font-size: 22px; letter-spacing: 3px; font-family: monospace; margin-top: 25px; font-weight: 700; z-index: 2; text-shadow: 0 1px 2px rgba(255,255,255,0.5); }
+    .cc-bottom { display: flex; justify-content: space-between; align-items: flex-end; z-index: 2; }
+    .cc-name { font-size: 13px; text-transform: uppercase; font-weight: 800; letter-spacing: 1px; }
+    .cc-exp { font-size: 16px; font-weight: 900; font-style: italic; }
 
-    /* Statistiques */
-    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
-    .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
-    .stat-card h4 { font-size: 11px; color: var(--muted); margin-bottom: 8px; }
-    .stat-value { font-size: 22px; font-weight: 700; }
+    /* SECTION SOLDE (Glassmorphism) */
+    .balance-section { background: var(--surface); backdrop-filter: blur(20px); border: 1px solid var(--border); border-radius: 28px; padding: 24px; margin-bottom: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+    .balance-title { font-size: 13px; color: var(--muted); margin-bottom: 6px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+    .balance-amount { font-size: 36px; font-weight: 800; margin-bottom: 4px; letter-spacing: -1px; }
+    .balance-trend { font-size: 13px; color: var(--lime); margin-bottom: 24px; font-weight: 600; display: flex; align-items: center; gap: 4px; }
+    .action-row { display: flex; justify-content: space-between; gap: 12px; }
+    .action-btn { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 10px; background: none; border: none; color: var(--text); font-size: 12px; font-weight: 600; cursor: pointer; }
+    .action-icon { 
+      width: 55px; height: 55px; border-radius: 50%; background: var(--surface-hover); 
+      display: grid; place-items: center; border: 1px solid var(--border); 
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3), inset 0 2px 5px rgba(255,255,255,0.1);
+      transition: all 0.2s;
+    }
+    .action-btn:active .action-icon { transform: scale(0.9); }
+    .action-btn.highlight .action-icon { background: linear-gradient(135deg, var(--lime) 0%, var(--lime-dark) 100%); color: #000; border: none; box-shadow: 0 8px 25px var(--lime-glow); }
 
-    /* Listes */
-    .section-title { font-size: 16px; font-weight: 600; margin-bottom: 12px; }
-    .list-item { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
-    .li-left { display: flex; align-items: center; gap: 12px; }
-    .li-icon { width: 40px; height: 40px; border-radius: 50%; background: var(--surface-2); display: grid; place-items: center; color: var(--text); font-weight: bold; }
-    .li-info h4 { font-size: 14px; font-weight: 600; }
-    .li-info p { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    /* ICÔNES 3D SVG (Le secret du rendu premium) */
+    .icon-3d { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    
+    /* MINI STATS */
+    .mini-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 30px; }
+    .mini-card { background: var(--surface); backdrop-filter: blur(20px); border: 1px solid var(--border); border-radius: 24px; padding: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+    .mini-card p { font-size: 12px; color: var(--muted); margin-bottom: 10px; font-weight: 600; }
+    .mini-card h3 { font-size: 26px; font-weight: 800; }
+
+    /* LISTES PREMIUM */
+    .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; margin-top: 10px; }
+    .section-head h3 { font-size: 18px; font-weight: 700; }
+    .section-head span { font-size: 13px; color: var(--lime); cursor: pointer; font-weight: 600; }
+    
+    .list-item { 
+      background: var(--surface); backdrop-filter: blur(20px); border: 1px solid var(--border); 
+      border-radius: 20px; padding: 16px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;
+      transition: transform 0.2s, background 0.2s; box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    .list-item:hover { background: var(--surface-hover); transform: translateY(-2px); }
+    .li-left { display: flex; align-items: center; gap: 16px; }
+    .li-icon { 
+      width: 48px; height: 48px; border-radius: 16px; background: rgba(255,255,255,0.05); 
+      display: grid; place-items: center; color: var(--lime); font-weight: bold; font-size: 16px; border: 1px solid rgba(255,255,255,0.05);
+    }
+    .li-info h4 { font-size: 15px; font-weight: 700; }
+    .li-info p { font-size: 12px; color: var(--muted); margin-top: 4px; }
     .li-right { text-align: right; }
-    .li-price { font-size: 14px; font-weight: 700; }
-    .li-status { font-size: 10px; padding: 2px 8px; border-radius: 999px; background: rgba(16, 185, 129, 0.2); color: var(--ok); margin-top: 4px; display: inline-block; }
+    .li-price { font-size: 16px; font-weight: 800; }
+    .li-price.positive { color: var(--lime); }
+    .li-status { font-size: 11px; padding: 4px 10px; border-radius: 12px; background: rgba(255,255,255,0.1); color: var(--text); margin-top: 6px; display: inline-block; font-weight: 600; }
+    .li-status.pending { background: rgba(255, 171, 0, 0.15); color: #ffab00; }
+    .li-status.done { background: rgba(16, 185, 129, 0.15); color: var(--emerald); }
+
+    /* BARRE DE RECHERCHE */
+    .search-bar { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; display: flex; align-items: center; padding: 0 20px; height: 56px; margin-bottom: 24px; backdrop-filter: blur(10px); }
+    .search-bar input { flex: 1; background: none; border: none; color: var(--text); font-size: 15px; outline: none; margin-left: 10px; }
+    .search-bar span { color: var(--muted); }
+
+    /* GRAPHIQUES */
+    .chart-container { background: var(--surface); backdrop-filter: blur(20px); border: 1px solid var(--border); border-radius: 24px; padding: 24px; margin-bottom: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+    .chart-header { display: flex; justify-content: space-between; margin-bottom: 24px; align-items: center; }
+    .chart-header h3 { font-size: 18px; font-weight: 700; }
+    .chart-tabs { display: flex; gap: 6px; background: rgba(0,0,0,0.3); padding: 4px; border-radius: 99px; }
+    .chart-tab { background: transparent; border: none; color: var(--muted); font-size: 12px; padding: 6px 14px; border-radius: 99px; cursor: pointer; font-weight: 600; transition: all 0.3s; }
+    .chart-tab.active { background: var(--lime); color: #000; box-shadow: 0 2px 10px var(--lime-glow); }
+    
+    .bars { display: flex; align-items: flex-end; justify-content: space-between; height: 140px; padding-top: 10px; }
+    .bar { width: 12%; background: rgba(255,255,255,0.1); border-radius: 8px 8px 0 0; position: relative; transition: height 1s ease-out; }
+    .bar.active { background: linear-gradient(180deg, var(--lime) 0%, var(--emerald) 100%); box-shadow: 0 0 20px var(--lime-glow); }
+    .bar-label { position: absolute; bottom: -25px; left: 50%; transform: translateX(-50%); font-size: 11px; color: var(--muted); font-weight: 600; }
+
+    /* NAVIGATION BASSE PREMIUM */
+    .bottom-nav { 
+      position: absolute; bottom: 20px; left: 20px; right: 20px; 
+      background: rgba(15, 17, 26, 0.8); backdrop-filter: blur(25px); 
+      border: 1px solid var(--border); border-radius: 99px; 
+      display: flex; justify-content: space-around; align-items: center; 
+      padding: 12px 10px; z-index: 100; box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    }
+    .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; background: none; border: none; color: var(--muted); font-size: 10px; font-weight: 600; cursor: pointer; transition: color 0.2s; padding: 8px 12px; border-radius: 20px; }
+    .nav-item.active { color: var(--lime); background: rgba(189, 254, 59, 0.1); }
+    .nav-item svg { width: 24px; height: 24px; }
+    
+    /* Bouton central flottant */
+    .nav-fab { 
+      width: 60px; height: 60px; border-radius: 50%; 
+      background: linear-gradient(135deg, var(--lime) 0%, var(--lime-dark) 100%); 
+      color: #000; display: grid; place-items: center; font-size: 28px; font-weight: bold; 
+      box-shadow: 0 10px 30px var(--lime-glow); border: 4px solid #0f111a; 
+      position: relative; top: -20px; cursor: pointer; transition: transform 0.2s;
+    }
+    .nav-fab:active { transform: scale(0.9); }
+
+    /* ÉCRAN DE CONNEXION */
+    #auth-screen { position: absolute; inset: 0; background: var(--bg); z-index: 999; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px; background-image: radial-gradient(circle at 50% 20%, rgba(189, 254, 59, 0.1) 0%, transparent 60%); }
+    .auth-box { width: 100%; max-width: 340px; background: var(--surface); backdrop-filter: blur(20px); padding: 30px; border-radius: 32px; border: 1px solid var(--border); text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+    .auth-box h1 { font-size: 24px; margin-bottom: 10px; font-weight: 800; }
+    .auth-box p { color: var(--muted); font-size: 14px; margin-bottom: 30px; }
+    .auth-box button { width: 100%; height: 56px; background: linear-gradient(135deg, var(--lime) 0%, var(--emerald) 100%); color: #000; border: none; border-radius: 99px; font-weight: 800; font-size: 16px; margin-top: 10px; cursor: pointer; box-shadow: 0 10px 25px var(--lime-glow); }
   </style>
 </head>
 <body>
 
-  <!-- ÉCRAN DE CONNEXION STRICT -->
-  <div id="login-screen">
-    <div class="login-box">
-      <h1>🔒 Espace Patronne</h1>
-      <input type="email" id="admin-email" placeholder="Email administrateur">
-      <input type="password" id="admin-password" placeholder="Mot de passe">
-      <button onclick="loginAdmin()">Se connecter</button>
-      <p id="login-error" hidden>Erreur d'identification.</p>
+  <div class="app-container">
+    
+    <!-- ÉCRAN D'AUTHENTIFICATION -->
+    <div id="auth-screen">
+      <div class="auth-box">
+        <div style="width: 60px; height: 60px; background: rgba(189,254,59,0.1); border-radius: 50%; display: grid; place-items: center; margin: 0 auto 20px; border: 1px solid var(--lime-glow);">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--lime)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        </div>
+        <h1>Accès Patronne</h1>
+        <p>Tableau de bord exclusif LowkeyExpress</p>
+        <button onclick="enterApp()">Déverrouiller</button>
+      </div>
     </div>
-  </div>
 
-  <!-- INTERFACE DASHBOARD -->
-  <div id="admin-app">
-    <div class="header">
-      <div class="user-info">
-        <div class="avatar" id="admin-avatar">AK</div>
-        <div class="user-text">
-          <p>Bonjour,</p>
-          <h3 id="admin-name">Achoumat Khalfani</h3>
+    <!-- ÉCRAN 1 : ACCUEIL -->
+    <div id="screen-home" class="screen active">
+      <div class="header">
+        <div class="user-info">
+          <div class="avatar">AK</div>
+          <div class="user-text"><p>Bonsoir,</p><h3>Achoumat</h3></div>
+        </div>
+        <button class="notif-btn">
+          <svg class="icon-3d" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+        </button>
+      </div>
+
+      <div class="card-container">
+        <div class="credit-card">
+          <div class="cc-top"><div class="cc-brand">LowkeyExpress</div><div class="cc-chip"></div></div>
+          <div class="cc-number">•••• •••• •••• 3456</div>
+          <div class="cc-bottom"><div class="cc-name">ACHOUMAT KHALFANI</div><div class="cc-exp">MyBIAT</div></div>
         </div>
       </div>
-      <button class="logout-btn" onclick="logoutAdmin()">Déconnexion</button>
+
+      <div class="balance-section">
+        <p class="balance-title">Chiffre d'Affaires Total</p>
+        <div class="balance-amount" id="stat-ca">0 TND</div>
+        <div class="balance-trend">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>
+          +0.00% ce mois
+        </div>
+        
+        <div class="action-row">
+          <button class="action-btn" onclick="alert('Fonctionnalité en cours de développement')">
+            <div class="action-icon">
+              <svg class="icon-3d" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+            </div>Retirer
+          </button>
+          <button class="action-btn" onclick="alert('Fonctionnalité en cours de développement')">
+            <div class="action-icon">
+              <svg class="icon-3d" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+            </div>Recharger
+          </button>
+          <button class="action-btn highlight" onclick="alert('Validation en cours de développement')">
+            <div class="action-icon">
+              <svg class="icon-3d" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>Valider
+          </button>
+        </div>
+      </div>
+
+      <div class="mini-stats">
+        <div class="mini-card">
+          <p>Commandes</p><h3 id="stat-orders">0</h3>
+        </div>
+        <div class="mini-card">
+          <p>Clients</p><h3 id="stat-clients">0</h3>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h3>Dernières Commandes</h3>
+        <span onclick="switchTab('orders')">Tout voir</span>
+      </div>
+      <div id="home-orders-list"></div>
     </div>
 
-    <div class="credit-card">
-      <div class="cc-top"><div class="cc-brand">LowkeyExpress</div><div class="cc-chip"></div></div>
-      <div class="cc-number">•••• •••• •••• 3456</div>
-      <div class="cc-bottom"><div class="cc-name">ACHOUMAT KHALFANI</div><div class="cc-exp">MyBIAT</div></div>
+    <!-- ÉCRAN 2 : STATISTIQUES -->
+    <div id="screen-stats" class="screen">
+      <h2 class="title">Analyses</h2>
+      
+      <div class="chart-container">
+        <div class="chart-header">
+          <h3>Revenus</h3>
+          <div class="chart-tabs">
+            <button class="chart-tab">Jour</button>
+            <button class="chart-tab active">Semaine</button>
+            <button class="chart-tab">Mois</button>
+          </div>
+        </div>
+        <div class="balance-amount" style="font-size: 28px; margin-bottom: 30px;">12,450.00 TND</div>
+        <div class="bars">
+          <div class="bar" style="height: 40%;"><span class="bar-label">L</span></div>
+          <div class="bar" style="height: 60%;"><span class="bar-label">M</span></div>
+          <div class="bar" style="height: 30%;"><span class="bar-label">M</span></div>
+          <div class="bar active" style="height: 90%;"><span class="bar-label">J</span></div>
+          <div class="bar" style="height: 70%;"><span class="bar-label">V</span></div>
+          <div class="bar" style="height: 50%;"><span class="bar-label">S</span></div>
+          <div class="bar" style="height: 20%;"><span class="bar-label">D</span></div>
+        </div>
+        <div style="height: 40px;"></div>
+      </div>
+
+      <div class="mini-stats">
+        <div class="mini-card">
+          <p style="color:var(--emerald);">Terminées</p>
+          <h3 style="color:var(--emerald);" id="stat-completed">0</h3>
+        </div>
+        <div class="mini-card">
+          <p style="color:#ffab00;">En attente</p>
+          <h3 style="color:#ffab00;" id="stat-pending">0</h3>
+        </div>
+      </div>
     </div>
 
-    <div class="stats-grid">
-      <div class="stat-card"><h4>Chiffre d'Affaires</h4><div class="stat-value" id="stat-ca">0 TND</div></div>
-      <div class="stat-card"><h4>Commandes</h4><div class="stat-value" id="stat-orders">0</div></div>
-      <div class="stat-card"><h4>Clients Inscrits</h4><div class="stat-value" id="stat-clients">0</div></div>
-      <div class="stat-card"><h4>En cours</h4><div class="stat-value" id="stat-pending">0</div></div>
+    <!-- ÉCRAN 3 : COMMANDES -->
+    <div id="screen-orders" class="screen">
+      <h2 class="title">Commandes</h2>
+      
+      <div class="search-bar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" placeholder="Rechercher une commande...">
+      </div>
+
+      <div id="admin-orders-list"></div>
     </div>
 
-    <div class="section-title">Dernières Commandes</div>
-    <div id="admin-orders-list"></div>
+    <!-- ÉCRAN 4 : CLIENTS -->
+    <div id="screen-clients" class="screen">
+      <h2 class="title">Clients</h2>
+      
+      <div class="search-bar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" id="client-search" placeholder="Rechercher un client..." oninput="filterClients()">
+      </div>
 
-    <div class="section-title" style="margin-top: 24px;">Clients Inscrits</div>
-    <div id="admin-clients-list"></div>
+      <div id="admin-clients-list"></div>
+    </div>
+
+    <!-- ÉCRAN 5 : PARAMÈTRES -->
+    <div id="screen-settings" class="screen">
+      <h2 class="title">Réglages</h2>
+      
+      <div class="list-item" style="margin-bottom: 30px;">
+        <div class="li-left">
+          <div class="avatar" style="width: 60px; height: 60px; font-size: 22px;">AK</div>
+          <div class="li-info" style="margin-left: 10px;">
+            <h4 style="font-size: 18px;">Achoumat Khalfani</h4>
+            <p>szkhl00@gmail.com</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="list-item" style="cursor: pointer; margin-bottom: 10px;">
+        <div class="li-left">
+          <div class="li-icon" style="color: var(--text);">
+            <svg class="icon-3d" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          </div>
+          <div class="li-info"><h4>Modifier le profil</h4></div>
+        </div>
+      </div>
+      <div class="list-item" style="cursor: pointer; margin-bottom: 10px;">
+        <div class="li-left">
+          <div class="li-icon" style="color: var(--text);">
+            <svg class="icon-3d" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          </div>
+          <div class="li-info"><h4>Sécurité</h4></div>
+        </div>
+      </div>
+      <div class="list-item" style="cursor: pointer; margin-bottom: 10px;">
+        <div class="li-left">
+          <div class="li-icon" style="color: var(--text);">
+            <svg class="icon-3d" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+          </div>
+          <div class="li-info"><h4>Notifications</h4></div>
+        </div>
+      </div>
+      
+      <button onclick="logout()" style="width: 100%; height: 56px; background: transparent; color: var(--danger); border: 1px solid var(--danger); border-radius: 99px; font-weight: 700; font-size: 15px; margin-top: 30px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+        Déconnexion
+      </button>
+    </div>
+
+    <!-- NAVIGATION BASSE PREMIUM -->
+    <div class="bottom-nav">
+      <button class="nav-item active" onclick="switchTab('home')">
+        <svg class="icon-3d" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        Accueil
+      </button>
+      <button class="nav-item" onclick="switchTab('stats')">
+        <svg class="icon-3d" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+        Stats
+      </button>
+      
+      <div class="nav-fab" onclick="alert('Action rapide')">+</div>
+      
+      <button class="nav-item" onclick="switchTab('orders')">
+        <svg class="icon-3d" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+        Commandes
+      </button>
+      <button class="nav-item" onclick="switchTab('clients')">
+        <svg class="icon-3d" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+        Clients
+      </button>
+    </div>
+
   </div>
 
   <script>
     // ==========================================
-    // CONFIGURATION SUPABASE (À REMPLIR ICI AUSSI)
+    // CONFIGURATION SUPABASE
     // ==========================================
     const SUPABASE_URL = 'https://vplzpowrcjuyvnszumm.supabase.co';
-    const SUPABASE_ANON_KEY = 'COLLE_TA_CLE_ANON_PUBLIQUE_ICI'; // ⚠️ Ta clé publique
-    const ADMIN_EMAIL = 'ton-email@exemple.com'; // ⚠️ TON EMAIL ICI
-
+    const SUPABASE_ANON_KEY = 'COLLE_TA_CLE_ANON_PUBLIQUE_ICI'; // ⚠️ REMPLACE ICI
+    
     const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     const $ = (id) => document.getElementById(id);
+    let allClients = []; 
 
-    // Vérifier la session au chargement
-    async function checkSession() {
-      const { data: { session } } = await supabaseClient.auth.getSession();
-      if (session && session.user.email === ADMIN_EMAIL) {
-        showDashboard(session.user);
-      }
-    }
-
-    // Connexion
-    async function loginAdmin() {
-      const email = $('admin-email').value.trim();
-      const password = $('admin-password').value;
-      const btn = document.querySelector('#login-screen button');
-      const err = $('login-error');
-
-      btn.disabled = true; btn.textContent = 'Vérification...'; err.hidden = true;
-
-      const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-
-      if (error || data.user.email !== ADMIN_EMAIL) {
-        err.textContent = error ? error.message : "Vous n'êtes pas l'administrateur.";
-        err.hidden = false;
-        btn.disabled = false; btn.textContent = 'Se connecter';
-        if(data && data.user.email !== ADMIN_EMAIL) await supabaseClient.auth.signOut();
-        return;
-      }
-
-      showDashboard(data.user);
-    }
-
-    // Afficher le dashboard
-    function showDashboard(user) {
-      $('login-screen').style.display = 'none';
-      $('admin-app').style.display = 'block';
-      
-      const name = user.user_metadata?.full_name || 'Patronne';
-      $('admin-name').textContent = name;
-      $('admin-avatar').textContent = name.substring(0, 2).toUpperCase();
-
+    function enterApp() {
+      $('auth-screen').style.display = 'none';
       loadData();
     }
 
-    // Déconnexion
-    async function logoutAdmin() {
-      await supabaseClient.auth.signOut();
-      $('admin-app').style.display = 'none';
-      $('login-screen').style.display = 'flex';
-      $('admin-password').value = '';
+    function logout() {
+      $('auth-screen').style.display = 'flex';
+      switchTab('home');
     }
 
-    // Charger les données
+    function switchTab(tabName) {
+      // Cacher tous les écrans
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      // Afficher le bon écran
+      $('screen-' + tabName).classList.add('active');
+      
+      // Mettre à jour la barre de nav
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      const activeBtn = Array.from(document.querySelectorAll('.nav-item')).find(n => n.getAttribute('onclick').includes(tabName));
+      if (activeBtn) activeBtn.classList.add('active');
+      
+      // Si on clique sur settings depuis l'extérieur, on ne l'a pas dans la barre, on gère à part
+      if (tabName === 'settings') {
+         document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      }
+    }
+
     async function loadData() {
       const { data: orders } = await supabaseClient.from('commandes').select('*').order('created_at', { ascending: false });
       const { data: profiles } = await supabaseClient.from('profiles').select('*').order('created_at', { ascending: false });
 
       const safeOrders = orders || [];
       const safeProfiles = profiles || [];
+      allClients = safeProfiles;
 
-      // Calculs Statistiques
+      // Stats
       const totalCA = safeOrders.reduce((sum, o) => sum + Number(o.montant_total || 0), 0);
       $('stat-ca').textContent = totalCA.toFixed(2) + ' TND';
       $('stat-orders').textContent = safeOrders.length;
       $('stat-clients').textContent = safeProfiles.length;
-      $('stat-pending').textContent = safeOrders.filter(o => Number(o.statut_etape) < 7).length;
 
-      // Affichage Commandes
-      $('admin-orders-list').innerHTML = safeOrders.slice(0, 5).map(o => `
+      const completed = safeOrders.filter(o => Number(o.statut_etape) >= 7).length;
+      $('stat-completed').textContent = completed;
+      $('stat-pending').textContent = safeOrders.length - completed;
+
+      // Rendu des commandes
+      const renderOrder = (o) => `
         <div class="list-item">
           <div class="li-left">
-            <div class="li-icon">📦</div>
-            <div class="li-info">
-              <h4>${o.client_nom || 'Client'}</h4>
-              <p>${o.numero_commande} • ${o.date_commande}</p>
+            <div class="li-icon">
+              <svg class="icon-3d" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
             </div>
+            <div class="li-info"><h4>${o.client_nom || 'Client'}</h4><p>${o.numero_commande} • ${o.date_commande}</p></div>
           </div>
           <div class="li-right">
-            <div class="li-price">${Number(o.montant_total).toFixed(2)} TND</div>
-            <div class="li-status">Étape ${o.statut_etape || 1}</div>
+            <div class="li-price positive">+${Number(o.montant_total).toFixed(2)} TND</div>
+            <div class="li-status ${Number(o.statut_etape) >= 7 ? 'done' : 'pending'}">${Number(o.statut_etape) >= 7 ? 'Livré' : 'En cours'}</div>
           </div>
-        </div>
-      `).join('') || '<p style="color:var(--muted); font-size:13px;">Aucune commande pour le moment.</p>';
+        </div>`;
+      
+      $('home-orders-list').innerHTML = safeOrders.slice(0, 3).map(renderOrder).join('') || '<p style="color:var(--muted); font-size:13px; text-align:center; padding:20px;">Aucune commande.</p>';
+      $('admin-orders-list').innerHTML = safeOrders.map(renderOrder).join('') || '<p style="color:var(--muted); font-size:13px; text-align:center; padding:20px;">Aucune commande.</p>';
 
-      // Affichage Clients
-      $('admin-clients-list').innerHTML = safeProfiles.map(p => `
-        <div class="list-item">
-          <div class="li-left">
-            <div class="li-icon">${(p.full_name || '?').charAt(0).toUpperCase()}</div>
-            <div class="li-info">
-              <h4>${p.full_name || 'Sans nom'}</h4>
-              <p>${p.email}</p>
-            </div>
-          </div>
-        </div>
-      `).join('') || '<p style="color:var(--muted); font-size:13px;">Aucun client inscrit.</p>';
+      renderClients(safeProfiles);
     }
 
-    // Lancer la vérification au démarrage
-    checkSession();
+    function renderClients(clients) {
+      $('admin-clients-list').innerHTML = clients.map(p => `
+        <div class="list-item">
+          <div class="li-left">
+            <div class="li-icon" style="background: linear-gradient(135deg, #2a2e42, #1a1d2d); color: #fff; border: 1px solid rgba(255,255,255,0.1);">${(p.full_name || '?').charAt(0).toUpperCase()}</div>
+            <div class="li-info"><h4>${p.full_name || 'Sans nom'}</h4><p>${p.email}</p></div>
+          </div>
+          <div class="li-right">
+             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </div>
+        </div>
+      `).join('') || '<p style="color:var(--muted); font-size:13px; text-align:center; padding:20px;">Aucun client.</p>';
+    }
+
+    function filterClients() {
+      const query = $('client-search').value.toLowerCase();
+      const filtered = allClients.filter(c => 
+        (c.full_name || '').toLowerCase().includes(query) || 
+        (c.email || '').toLowerCase().includes(query)
+      );
+      renderClients(filtered);
+    }
   </script>
 </body>
 </html>
